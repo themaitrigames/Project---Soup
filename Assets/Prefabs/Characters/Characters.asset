@@ -1,0 +1,1178 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ab9e6384c4d59f41ad23ba3b6efb346, type: 3}
+  m_Name: Characters
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterLibrary
+  bodies:
+  - skeleton: {fileID: 1776364012186390676, guid: fa75d4f4b0b77f24e86f4bfdff9fe270, type: 3}
+    parts:
+    - kind: BEARD_02
+      mesh: {fileID: -1207963293852625968, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: BEARD_02
+      mesh: {fileID: -1386734379978456668, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: BEARD_02
+      mesh: {fileID: 8641210740468028285, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: BEARD_04
+      mesh: {fileID: 4452256004649477408, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: BEARD_04
+      mesh: {fileID: 6481884750064674475, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: BEARD_04
+      mesh: {fileID: 521199288453237227, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: GLASSES_02
+      mesh: {fileID: 2733213975958768245, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: GLASSES_02
+      mesh: {fileID: -4072223098401373100, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: GLASSES_02
+      mesh: {fileID: -8699074587045308398, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: GLASSES_02
+      mesh: {fileID: -2541358697791674119, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: GLASSES_03
+      mesh: {fileID: -6480885972767446694, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: GLASSES_03
+      mesh: {fileID: -3759176203243371511, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: GLASSES_03
+      mesh: {fileID: 5690081950187054589, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: GLASSES_03
+      mesh: {fileID: -9044659795781369785, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_02
+      mesh: {fileID: -919442103571443243, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_02
+      mesh: {fileID: -2515283787810600428, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_02
+      mesh: {fileID: -8896731529584113448, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_03
+      mesh: {fileID: 834331899298902212, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_03
+      mesh: {fileID: 2799204992331477173, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_03
+      mesh: {fileID: 3690780976510307605, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_04
+      mesh: {fileID: -2389008059132708394, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_04
+      mesh: {fileID: -8947964017080746481, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_04
+      mesh: {fileID: 1131877400263577791, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_07
+      mesh: {fileID: -681409958848927870, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_07
+      mesh: {fileID: 5698874602600517176, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_07
+      mesh: {fileID: 4552630805219568824, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_08
+      mesh: {fileID: -3015973056665844536, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_08
+      mesh: {fileID: -2998108990794144412, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_08
+      mesh: {fileID: 2759736249772533336, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_11
+      mesh: {fileID: 533592995743248238, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_11
+      mesh: {fileID: -4082659713846287905, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_11
+      mesh: {fileID: 1719334624612224013, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_13
+      mesh: {fileID: 5879928816156771271, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_13
+      mesh: {fileID: -4959079916573159033, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_13
+      mesh: {fileID: 3898691606251377806, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_15
+      mesh: {fileID: 4143718442016646491, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_15
+      mesh: {fileID: 7794245721603839278, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAIR_15
+      mesh: {fileID: -632580655238228907, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HANDS_01
+      mesh: {fileID: -1358995929825911375, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HANDS_02
+      mesh: {fileID: -5328513265656266866, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HANDS_02
+      mesh: {fileID: -1306835836846520188, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HANDS_02
+      mesh: {fileID: 2773892293003529965, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_01
+      mesh: {fileID: 7623619105293826255, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_01
+      mesh: {fileID: 7905145614477327671, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_01
+      mesh: {fileID: -8522415975581421462, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_01
+      mesh: {fileID: 3865666409273824911, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_01
+      mesh: {fileID: -2426487438275622590, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_03
+      mesh: {fileID: 4308281054990095103, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_03
+      mesh: {fileID: 1843834372602661712, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_03
+      mesh: {fileID: -2398122124366234067, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_03
+      mesh: {fileID: -6525531342956307706, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_03
+      mesh: {fileID: 3997666483007962311, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_05
+      mesh: {fileID: 2153699243100247905, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_05
+      mesh: {fileID: -2835484623559630743, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_05
+      mesh: {fileID: 8352708366699364426, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_05
+      mesh: {fileID: 1842165704282798009, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_05
+      mesh: {fileID: -4453398395233799655, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_06
+      mesh: {fileID: 8616436905754406968, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_06
+      mesh: {fileID: -8482999022264333964, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_06
+      mesh: {fileID: -290353582325818850, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_06
+      mesh: {fileID: 6091126909337159697, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_06
+      mesh: {fileID: 4692132777952118210, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_08
+      mesh: {fileID: 2534361307295888988, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_08
+      mesh: {fileID: -4992275172801808394, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_08
+      mesh: {fileID: 3584926989714692518, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_08
+      mesh: {fileID: 1760127164854503694, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_08
+      mesh: {fileID: -1221129854540339074, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_10
+      mesh: {fileID: 6885195719093223578, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_10
+      mesh: {fileID: -2078659629208662726, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_10
+      mesh: {fileID: -8929167635798658869, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_10
+      mesh: {fileID: -4282279899168220310, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HAT_10
+      mesh: {fileID: -6762103044143133590, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HEAD_01
+      mesh: {fileID: 3806057469076632910, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HEAD_01
+      mesh: {fileID: 6608477560238816337, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: HEAD_01
+      mesh: {fileID: 6204654521986956488, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_01
+      mesh: {fileID: -488228600655448902, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_02
+      mesh: {fileID: -1275219948799888404, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_02
+      mesh: {fileID: -7383026074820025660, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_02
+      mesh: {fileID: 1347668518861338813, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_02
+      mesh: {fileID: 653153904842209659, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_02
+      mesh: {fileID: -2332647842966794556, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_03
+      mesh: {fileID: -442278737655145777, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_03
+      mesh: {fileID: -6999546125919735778, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_03
+      mesh: {fileID: -9024695014667243655, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_03
+      mesh: {fileID: 6244973467301410700, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_03
+      mesh: {fileID: -1837375383991674807, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_05
+      mesh: {fileID: 5125782875600185961, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_05
+      mesh: {fileID: -5730588535376957678, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_05
+      mesh: {fileID: -7661463600482181617, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_05
+      mesh: {fileID: -5738598827843659263, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_05
+      mesh: {fileID: 7347139251172450775, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_06
+      mesh: {fileID: -4354213509277091577, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_06
+      mesh: {fileID: 5491704310652967868, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_06
+      mesh: {fileID: 853534983718481280, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_06
+      mesh: {fileID: -1503486681123530457, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_06
+      mesh: {fileID: -4055265845473107661, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_07
+      mesh: {fileID: 50819849501155615, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_07
+      mesh: {fileID: 2853810988690514313, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_07
+      mesh: {fileID: 3123531872567044800, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_07
+      mesh: {fileID: 6230848806731966364, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_07
+      mesh: {fileID: -2612547671220748025, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_08
+      mesh: {fileID: 4654884741664033159, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_08
+      mesh: {fileID: -4064252418705454520, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_08
+      mesh: {fileID: -3336884193635851785, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_08
+      mesh: {fileID: 2898436859174273997, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_08
+      mesh: {fileID: 7946387274915824218, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_10
+      mesh: {fileID: -5857897531725457559, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_10
+      mesh: {fileID: -2167610518631531725, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_10
+      mesh: {fileID: 3723220542055767878, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_10
+      mesh: {fileID: -4594658554799631362, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_10
+      mesh: {fileID: -8565945609632062131, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_13
+      mesh: {fileID: -8377198083060272781, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_13
+      mesh: {fileID: -4104281204068091930, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_13
+      mesh: {fileID: -5750269089524199331, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_13
+      mesh: {fileID: 3208690500289179999, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: PANTS_13
+      mesh: {fileID: 622909242621926667, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_01
+      mesh: {fileID: 5446914594613316827, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_02
+      mesh: {fileID: -6651205162057223333, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_02
+      mesh: {fileID: -3964458065204446329, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_02
+      mesh: {fileID: 8143190105877148270, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_02
+      mesh: {fileID: 398385664157564251, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_02
+      mesh: {fileID: 1018515242840260984, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_05
+      mesh: {fileID: -6780186273963105266, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_05
+      mesh: {fileID: -5106455456794089993, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_05
+      mesh: {fileID: 8625788286170609741, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_05
+      mesh: {fileID: -2179325181640550316, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_05
+      mesh: {fileID: -8104943864434933479, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_06
+      mesh: {fileID: -7210444405352964209, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_06
+      mesh: {fileID: -929199272326142443, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_06
+      mesh: {fileID: -5591174765939711630, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_06
+      mesh: {fileID: 4718596382594004968, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: SHOES_06
+      mesh: {fileID: 4715400156423797624, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_01
+      mesh: {fileID: -554558747253514852, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_02
+      mesh: {fileID: -7766323502737426819, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_02
+      mesh: {fileID: 8691126109505379449, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_02
+      mesh: {fileID: 8577407055455644349, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_02
+      mesh: {fileID: 1844363565816338490, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_02
+      mesh: {fileID: 4215159345996069745, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_05
+      mesh: {fileID: -2955474253565926351, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_05
+      mesh: {fileID: -2225541957375794474, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_05
+      mesh: {fileID: 40542925857187467, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_05
+      mesh: {fileID: -3687092329733731284, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_05
+      mesh: {fileID: -4635729668120971498, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_06
+      mesh: {fileID: -730218517986249431, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_06
+      mesh: {fileID: -8207678183634530647, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_06
+      mesh: {fileID: 4239766974895353093, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_06
+      mesh: {fileID: 106177431084628159, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_06
+      mesh: {fileID: -8357970130352163392, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_08
+      mesh: {fileID: -1674018439973280115, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_08
+      mesh: {fileID: -3945249812511456072, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_08
+      mesh: {fileID: -5246527613855613191, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_08
+      mesh: {fileID: 43003578037081339, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_08
+      mesh: {fileID: -8947085282747907982, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_09
+      mesh: {fileID: 736953251443400701, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_09
+      mesh: {fileID: 4808457756266067031, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_09
+      mesh: {fileID: 1689575896615393123, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_09
+      mesh: {fileID: 2809832688176026463, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_09
+      mesh: {fileID: -2636026148745582513, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_12
+      mesh: {fileID: 7456032484473429944, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_12
+      mesh: {fileID: -6489174797808853433, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_12
+      mesh: {fileID: -4788328608732930557, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_12
+      mesh: {fileID: 1248991393239647267, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_12
+      mesh: {fileID: 8017051354011088631, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_15
+      mesh: {fileID: 2126173755348371759, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_15
+      mesh: {fileID: 1375593920862484211, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_15
+      mesh: {fileID: -3353712666008138526, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_15
+      mesh: {fileID: -2221621369105723407, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_15
+      mesh: {fileID: 7740404462988457171, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_16
+      mesh: {fileID: 8527881059546604473, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_16
+      mesh: {fileID: 7610464057286787884, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_16
+      mesh: {fileID: 4559217464832857377, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_16
+      mesh: {fileID: -2585640805557168900, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_16
+      mesh: {fileID: 5589347530430188895, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_20
+      mesh: {fileID: -7526644102830691132, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_20
+      mesh: {fileID: -4389321316776595620, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_20
+      mesh: {fileID: 589086598285201426, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_20
+      mesh: {fileID: -5282303469974372705, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_20
+      mesh: {fileID: -7008805912437303201, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_21
+      mesh: {fileID: -1539770004110681218, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_21
+      mesh: {fileID: -4691549311751981649, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_21
+      mesh: {fileID: 1066680115190163671, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_21
+      mesh: {fileID: 2273546299130331484, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    - kind: TORSO_21
+      mesh: {fileID: 3257109139205460498, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+    outfits:
+    - kinds:
+      - HANDS_01
+      - PANTS_06
+      - SHOES_06
+      - TORSO_02
+    - kinds:
+      - HANDS_01
+      - PANTS_06
+      - SHOES_02
+      - TORSO_20
+    - kinds:
+      - HANDS_01
+      - PANTS_02
+      - SHOES_05
+      - TORSO_05
+    - kinds:
+      - HANDS_01
+      - PANTS_03
+      - SHOES_02
+      - TORSO_08
+    - kinds:
+      - HANDS_01
+      - PANTS_05
+      - SHOES_02
+      - TORSO_06
+    - kinds:
+      - HANDS_01
+      - PANTS_10
+      - SHOES_05
+      - TORSO_09
+    - kinds:
+      - HANDS_01
+      - PANTS_13
+      - SHOES_02
+      - TORSO_16
+    - kinds:
+      - HANDS_01
+      - PANTS_10
+      - SHOES_02
+      - TORSO_15
+    - kinds:
+      - HANDS_02
+      - PANTS_08
+      - SHOES_02
+      - TORSO_12
+    - kinds:
+      - HANDS_01
+      - PANTS_07
+      - SHOES_05
+      - TORSO_21
+    - kinds:
+      - HANDS_01
+      - PANTS_03
+      - SHOES_05
+      - TORSO_05
+    - kinds:
+      - HANDS_01
+      - PANTS_08
+      - SHOES_05
+      - TORSO_08
+    - kinds:
+      - HANDS_01
+      - PANTS_07
+      - SHOES_02
+      - TORSO_02
+    - kinds:
+      - HANDS_01
+      - PANTS_10
+      - SHOES_06
+      - TORSO_15
+    - kinds:
+      - HANDS_01
+      - PANTS_06
+      - SHOES_05
+      - TORSO_09
+    - kinds:
+      - HANDS_01
+      - PANTS_13
+      - SHOES_05
+      - TORSO_12
+    - kinds:
+      - HANDS_01
+      - PANTS_02
+      - SHOES_02
+      - TORSO_16
+    hair:
+    - HAIR_02
+    - HAIR_03
+    - HAIR_04
+    - HAIR_07
+    - HAIR_08
+    - HAIR_11
+    - HAIR_13
+    - HAIR_15
+    hats:
+    - HAT_01
+    - HAT_03
+    - HAT_05
+    - HAT_06
+    - HAT_08
+    - HAT_10
+    glasses:
+    - GLASSES_02
+    - GLASSES_03
+    beards:
+    - BEARD_02
+    - BEARD_04
+    head: {fileID: 6608477560238816337, guid: cd9216d09d577f44b85a8faaf7e2ca5b, type: 3}
+  - skeleton: {fileID: 1328609485757605963, guid: 56ced686d5aa25342b1dc672fe2d53c2, type: 3}
+    parts:
+    - kind: GLASSES_02
+      mesh: {fileID: 2733213975958768245, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: GLASSES_02
+      mesh: {fileID: -4072223098401373100, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: GLASSES_02
+      mesh: {fileID: -8699074587045308398, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: GLASSES_02
+      mesh: {fileID: -2541358697791674119, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: GLASSES_03
+      mesh: {fileID: -6480885972767446694, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: GLASSES_03
+      mesh: {fileID: -3759176203243371511, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: GLASSES_03
+      mesh: {fileID: 5690081950187054589, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: GLASSES_03
+      mesh: {fileID: -9044659795781369785, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_02
+      mesh: {fileID: -919442103571443243, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_02
+      mesh: {fileID: -2515283787810600428, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_02
+      mesh: {fileID: -8896731529584113448, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_02
+      mesh: {fileID: 5732084248487700974, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_03
+      mesh: {fileID: 834331899298902212, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_03
+      mesh: {fileID: 2799204992331477173, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_03
+      mesh: {fileID: 3690780976510307605, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_03
+      mesh: {fileID: -1028210696325522965, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_04
+      mesh: {fileID: -2389008059132708394, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_04
+      mesh: {fileID: -8947964017080746481, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_04
+      mesh: {fileID: 1131877400263577791, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_04
+      mesh: {fileID: 1843725213066686388, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_07
+      mesh: {fileID: -681409958848927870, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_07
+      mesh: {fileID: 5698874602600517176, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_07
+      mesh: {fileID: 4552630805219568824, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_07
+      mesh: {fileID: 8603583485616157603, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_08
+      mesh: {fileID: -3015973056665844536, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_08
+      mesh: {fileID: -2998108990794144412, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_08
+      mesh: {fileID: 2759736249772533336, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_08
+      mesh: {fileID: -6644376954518129835, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_09
+      mesh: {fileID: -7434686141613605666, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_09
+      mesh: {fileID: 5145983036800837331, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_09
+      mesh: {fileID: 4380055177262821192, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_09
+      mesh: {fileID: -3354225405695806981, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_15
+      mesh: {fileID: 4143718442016646491, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_15
+      mesh: {fileID: 7794245721603839278, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_15
+      mesh: {fileID: -632580655238228907, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_15
+      mesh: {fileID: 9066192552656468065, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_17
+      mesh: {fileID: -5832839684028987729, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_17
+      mesh: {fileID: -8132364597130443607, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_17
+      mesh: {fileID: -6557205395811952852, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_17
+      mesh: {fileID: -6081129370117640558, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_18
+      mesh: {fileID: 5669646414707101704, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_18
+      mesh: {fileID: -8381093445039984988, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_18
+      mesh: {fileID: -7910806290470619283, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_18
+      mesh: {fileID: 646195938426204312, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_19
+      mesh: {fileID: -6569613438288458150, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_19
+      mesh: {fileID: -4488624235034598987, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_19
+      mesh: {fileID: 8156297354272928895, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAIR_19
+      mesh: {fileID: -8062688626700774013, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HANDS_01
+      mesh: {fileID: -1358995929825911375, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HANDS_02
+      mesh: {fileID: -5328513265656266866, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HANDS_02
+      mesh: {fileID: -1306835836846520188, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HANDS_02
+      mesh: {fileID: 2773892293003529965, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_01
+      mesh: {fileID: 7623619105293826255, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_01
+      mesh: {fileID: 7905145614477327671, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_01
+      mesh: {fileID: -8522415975581421462, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_01
+      mesh: {fileID: 3865666409273824911, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_02
+      mesh: {fileID: -2476032751563176980, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_02
+      mesh: {fileID: 9040263932508651059, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_02
+      mesh: {fileID: -5139994694673995173, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_02
+      mesh: {fileID: -8856638079661193802, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_03
+      mesh: {fileID: 4308281054990095103, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_03
+      mesh: {fileID: 1843834372602661712, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_03
+      mesh: {fileID: -2398122124366234067, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_03
+      mesh: {fileID: -6525531342956307706, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_04
+      mesh: {fileID: -6040399891334038233, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_04
+      mesh: {fileID: -6066215382545679238, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_04
+      mesh: {fileID: 3191837769496889615, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_04
+      mesh: {fileID: 1289065263239207754, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_09
+      mesh: {fileID: 6102176888675294333, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_09
+      mesh: {fileID: 3713072309210369599, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_09
+      mesh: {fileID: -8776621284539565424, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_09
+      mesh: {fileID: -5761580420485820339, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_10
+      mesh: {fileID: 6885195719093223578, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_10
+      mesh: {fileID: -2078659629208662726, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_10
+      mesh: {fileID: -8929167635798658869, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HAT_10
+      mesh: {fileID: -4282279899168220310, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HEAD_01
+      mesh: {fileID: 3806057469076632910, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HEAD_01
+      mesh: {fileID: 6608477560238816337, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: HEAD_01
+      mesh: {fileID: 6204654521986956488, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_01
+      mesh: {fileID: -488228600655448902, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_04
+      mesh: {fileID: 35868722359392361, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_04
+      mesh: {fileID: 5491292027859615862, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_04
+      mesh: {fileID: 5813613481389602622, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_04
+      mesh: {fileID: -2939443845485319864, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_04
+      mesh: {fileID: 4293298796839234557, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_06
+      mesh: {fileID: -4354213509277091577, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_06
+      mesh: {fileID: 5491704310652967868, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_06
+      mesh: {fileID: 853534983718481280, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_06
+      mesh: {fileID: -1503486681123530457, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_06
+      mesh: {fileID: -4055265845473107661, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_07
+      mesh: {fileID: 50819849501155615, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_07
+      mesh: {fileID: 2853810988690514313, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_07
+      mesh: {fileID: 3123531872567044800, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_07
+      mesh: {fileID: 6230848806731966364, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_07
+      mesh: {fileID: -2612547671220748025, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_08
+      mesh: {fileID: 4654884741664033159, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_08
+      mesh: {fileID: -4064252418705454520, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_08
+      mesh: {fileID: -3336884193635851785, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_08
+      mesh: {fileID: 2898436859174273997, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_08
+      mesh: {fileID: 7946387274915824218, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_10
+      mesh: {fileID: -5857897531725457559, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_10
+      mesh: {fileID: -2167610518631531725, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_10
+      mesh: {fileID: 3723220542055767878, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_10
+      mesh: {fileID: -4594658554799631362, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_10
+      mesh: {fileID: -8565945609632062131, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_13
+      mesh: {fileID: -8377198083060272781, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_13
+      mesh: {fileID: -4104281204068091930, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_13
+      mesh: {fileID: -5750269089524199331, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_13
+      mesh: {fileID: 3208690500289179999, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_13
+      mesh: {fileID: 622909242621926667, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_15
+      mesh: {fileID: 8365618371126518883, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_15
+      mesh: {fileID: 9024420611655571447, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_15
+      mesh: {fileID: 4156033037384246671, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_15
+      mesh: {fileID: 1045348295205229672, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_15
+      mesh: {fileID: 5029696173221356493, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_16
+      mesh: {fileID: -852546706699656327, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_16
+      mesh: {fileID: 1436803632054057458, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_16
+      mesh: {fileID: 7224480969819586538, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_16
+      mesh: {fileID: -8218336386850236167, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_16
+      mesh: {fileID: -8814255340495931063, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_18
+      mesh: {fileID: -3122276977332343408, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_18
+      mesh: {fileID: -1914347458967317042, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_18
+      mesh: {fileID: -4725021341088463839, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_18
+      mesh: {fileID: 2549594166624103350, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: PANTS_18
+      mesh: {fileID: -493174490280006467, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_01
+      mesh: {fileID: 5446914594613316827, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_02
+      mesh: {fileID: -6651205162057223333, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_02
+      mesh: {fileID: -3964458065204446329, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_02
+      mesh: {fileID: 8143190105877148270, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_02
+      mesh: {fileID: 398385664157564251, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_02
+      mesh: {fileID: 1018515242840260984, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_04
+      mesh: {fileID: -3993592625779127223, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_04
+      mesh: {fileID: 5792696934147128266, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_04
+      mesh: {fileID: 6208484359683747299, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_04
+      mesh: {fileID: -2506433406757283457, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_04
+      mesh: {fileID: -6536241534766835126, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_06
+      mesh: {fileID: -7210444405352964209, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_06
+      mesh: {fileID: -929199272326142443, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_06
+      mesh: {fileID: -5591174765939711630, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_06
+      mesh: {fileID: 4718596382594004968, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_06
+      mesh: {fileID: 4715400156423797624, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_07
+      mesh: {fileID: 1986092457859734961, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_07
+      mesh: {fileID: -608883352741939758, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_07
+      mesh: {fileID: -3062396189121029806, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_07
+      mesh: {fileID: 1809918087975373004, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_07
+      mesh: {fileID: 7184386948995164673, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_08
+      mesh: {fileID: -5052945197322982648, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_08
+      mesh: {fileID: 6425292416365871264, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_08
+      mesh: {fileID: 9149128877467174024, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_08
+      mesh: {fileID: 8813023309746202729, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: SHOES_08
+      mesh: {fileID: -1256849005577780715, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_01
+      mesh: {fileID: -554558747253514852, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_02
+      mesh: {fileID: -7766323502737426819, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_02
+      mesh: {fileID: 8691126109505379449, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_02
+      mesh: {fileID: 8577407055455644349, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_02
+      mesh: {fileID: 1844363565816338490, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_02
+      mesh: {fileID: 4215159345996069745, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_06
+      mesh: {fileID: -730218517986249431, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_06
+      mesh: {fileID: -8207678183634530647, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_06
+      mesh: {fileID: 4239766974895353093, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_06
+      mesh: {fileID: 106177431084628159, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_06
+      mesh: {fileID: -8357970130352163392, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_08
+      mesh: {fileID: -1674018439973280115, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_08
+      mesh: {fileID: -3945249812511456072, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_08
+      mesh: {fileID: -5246527613855613191, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_08
+      mesh: {fileID: 43003578037081339, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_08
+      mesh: {fileID: -8947085282747907982, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_09
+      mesh: {fileID: 736953251443400701, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_09
+      mesh: {fileID: 4808457756266067031, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_09
+      mesh: {fileID: 1689575896615393123, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_09
+      mesh: {fileID: 2809832688176026463, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_09
+      mesh: {fileID: -2636026148745582513, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_13
+      mesh: {fileID: -8531062170140168066, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_13
+      mesh: {fileID: -7714116607151862572, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_13
+      mesh: {fileID: -7397471013667574303, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_13
+      mesh: {fileID: 556104816834599247, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_13
+      mesh: {fileID: 4813016314090611240, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_15
+      mesh: {fileID: 2126173755348371759, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_15
+      mesh: {fileID: 1375593920862484211, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_15
+      mesh: {fileID: -3353712666008138526, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_15
+      mesh: {fileID: -2221621369105723407, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_15
+      mesh: {fileID: 7740404462988457171, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_17
+      mesh: {fileID: 1609037710498566869, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_17
+      mesh: {fileID: -7503103394712926772, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_17
+      mesh: {fileID: -322156052123391764, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_17
+      mesh: {fileID: -6082603812663120129, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_17
+      mesh: {fileID: 384981615643505084, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_19
+      mesh: {fileID: -6295369675981399888, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_19
+      mesh: {fileID: -2624236494001852813, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_19
+      mesh: {fileID: 5142835370884854134, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_19
+      mesh: {fileID: 6233624830073663311, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_19
+      mesh: {fileID: -2507813427650942710, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_21
+      mesh: {fileID: -1539770004110681218, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_21
+      mesh: {fileID: -4691549311751981649, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_21
+      mesh: {fileID: 1066680115190163671, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_21
+      mesh: {fileID: 2273546299130331484, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_21
+      mesh: {fileID: 3257109139205460498, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_22
+      mesh: {fileID: -7115048040896661388, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_22
+      mesh: {fileID: 3146365287910211110, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_22
+      mesh: {fileID: -1873934635726579821, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_22
+      mesh: {fileID: 3799917916051696019, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_22
+      mesh: {fileID: -9055816602562085480, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_23
+      mesh: {fileID: -6656371639269851690, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_23
+      mesh: {fileID: 8767893585048591752, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_23
+      mesh: {fileID: -6136040328076762199, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_23
+      mesh: {fileID: -4982063968181379051, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_23
+      mesh: {fileID: 8931810178902019886, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_24
+      mesh: {fileID: -1058221467353806740, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_24
+      mesh: {fileID: 3777101332726863902, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_24
+      mesh: {fileID: -6081485147126860854, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_24
+      mesh: {fileID: -6425086587587224759, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    - kind: TORSO_24
+      mesh: {fileID: -8222918727507035648, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+    outfits:
+    - kinds:
+      - HANDS_01
+      - SHOES_04
+      - TORSO_02
+    - kinds:
+      - HANDS_01
+      - PANTS_06
+      - SHOES_02
+      - TORSO_06
+    - kinds:
+      - HANDS_01
+      - PANTS_13
+      - SHOES_08
+      - TORSO_13
+    - kinds:
+      - HANDS_01
+      - PANTS_07
+      - SHOES_06
+      - TORSO_09
+    - kinds:
+      - HANDS_01
+      - SHOES_04
+      - TORSO_17
+    - kinds:
+      - HANDS_01
+      - PANTS_15
+      - SHOES_04
+      - TORSO_22
+    - kinds:
+      - HANDS_01
+      - PANTS_08
+      - SHOES_07
+      - TORSO_21
+    - kinds:
+      - HANDS_01
+      - PANTS_10
+      - SHOES_04
+      - TORSO_13
+    - kinds:
+      - HANDS_01
+      - PANTS_07
+      - SHOES_06
+      - TORSO_19
+    - kinds:
+      - HANDS_02
+      - PANTS_08
+      - SHOES_02
+      - TORSO_22
+    - kinds:
+      - HANDS_01
+      - PANTS_18
+      - SHOES_07
+      - TORSO_21
+    - kinds:
+      - HANDS_01
+      - PANTS_06
+      - SHOES_04
+      - TORSO_24
+    - kinds:
+      - HANDS_01
+      - PANTS_04
+      - SHOES_06
+      - TORSO_06
+    - kinds:
+      - HANDS_01
+      - PANTS_16
+      - SHOES_02
+      - TORSO_24
+    hair:
+    - HAIR_02
+    - HAIR_03
+    - HAIR_04
+    - HAIR_07
+    - HAIR_08
+    - HAIR_09
+    - HAIR_15
+    - HAIR_17
+    - HAIR_18
+    - HAIR_19
+    hats:
+    - HAT_01
+    - HAT_02
+    - HAT_03
+    - HAT_04
+    - HAT_09
+    - HAT_10
+    glasses:
+    - GLASSES_02
+    - GLASSES_03
+    beards: []
+    head: {fileID: 6608477560238816337, guid: 14d7448fdf52549428717a8f7703f895, type: 3}
+  material: {fileID: 2100000, guid: 8528c68c6b444fb4caa49f8441e8d50a, type: 2}
+  palette:
+  - {r: 0.6431373, g: 0.101960786, b: 0.101960786, a: 1}
+  - {r: 0.83137256, g: 0.19215687, b: 0.19607843, a: 1}
+  - {r: 0.8862745, g: 0.1882353, b: 0.2509804, a: 1}
+  - {r: 0.8901961, g: 0, b: 0.06666667, a: 1}
+  - {r: 0.73333335, g: 0.6745098, b: 0.6627451, a: 1}
+  - {r: 0.72156864, g: 0.6627451, b: 0.7372549, a: 1}
+  - {r: 0.99215686, g: 0.7019608, b: 0.007843138, a: 1}
+  - {r: 0.99215686, g: 0.5568628, b: 0.003921569, a: 1}
+  - {r: 0.9490196, g: 0.60784316, b: 0.30588236, a: 1}
+  - {r: 0.87058824, g: 0.8352941, b: 0.8156863, a: 1}
+  - {r: 0.9647059, g: 0.94509804, b: 0.93333334, a: 1}
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 1, g: 0.76862746, b: 0.3137255, a: 1}
+  - {r: 0.7647059, g: 0.6, b: 0.27058825, a: 1}
+  - {r: 0.8666667, g: 0.7372549, b: 0.4745098, a: 1}
+  - {r: 0.93333334, g: 0.76862746, b: 0.44705883, a: 1}
+  - {r: 0.42352942, g: 0.48235294, b: 0.26666668, a: 1}
+  - {r: 0.37254903, g: 0.45490196, b: 0.16078432, a: 1}
+  - {r: 0.8156863, g: 0.38039216, b: 0.16078432, a: 1}
+  - {r: 0.7529412, g: 0.24313726, b: 0, a: 1}
+  - {r: 1, g: 0.3372549, b: 0.003921569, a: 1}
+  - {r: 0.81960785, g: 0.21960784, b: 0, a: 1}
+  - {r: 0.9882353, g: 0.2627451, b: 0, a: 1}
+  - {r: 0.90588236, g: 0.38039216, b: 0.13333334, a: 1}
+  - {r: 0.6862745, g: 0.7058824, b: 0.54901963, a: 1}
+  - {r: 0.654902, g: 0.6784314, b: 0.49803922, a: 1}
+  - {r: 0.6039216, g: 0.6392157, b: 0.38431373, a: 1}
+  - {r: 0.62352943, g: 0.67058825, b: 0.33333334, a: 1}
+  - {r: 1, g: 0.6117647, b: 0, a: 1}
+  - {r: 0.84705883, g: 0.5921569, b: 0.3254902, a: 1}
+  - {r: 1, g: 0.8509804, b: 0.21960784, a: 1}
+  - {r: 1, g: 0.8666667, b: 0.30980393, a: 1}
+  - {r: 1, g: 0.8039216, b: 0, a: 1}
+  - {r: 1, g: 0.8039216, b: 0, a: 1}
+  - {r: 0.28235295, g: 0.8156863, b: 0.14117648, a: 1}
+  - {r: 0.08235294, g: 0.34901962, b: 0.023529412, a: 1}
+  - {r: 0.6156863, g: 0.4, b: 0.32156864, a: 1}
+  - {r: 0.6431373, g: 0.5686275, b: 0.09411765, a: 1}
+  - {r: 0.3647059, g: 0, b: 0.12156863, a: 1}
+  - {r: 0.2784314, g: 0.003921569, b: 0.105882354, a: 1}
+  - {r: 0.3372549, g: 0.15294118, b: 0.21568628, a: 1}
+  - {r: 0.34509805, g: 0.03529412, b: 0.39607844, a: 1}
+  - {r: 0.27058825, g: 0.02745098, b: 0.3137255, a: 1}
+  - {r: 0.34509805, g: 0.18039216, b: 0.3764706, a: 1}
+  - {r: 0.5764706, g: 0.4392157, b: 0.59607846, a: 1}
+  - {r: 0.7411765, g: 0.14117648, b: 0.6, a: 1}
+  - {r: 0.5137255, g: 0.02745098, b: 0.40392157, a: 1}
+  - {r: 0.6431373, g: 0.13725491, b: 0.5294118, a: 1}
+  - {r: 0.41568628, g: 0.34901962, b: 0.06666667, a: 1}
+  - {r: 0.43137255, g: 0.39607844, b: 0.24313726, a: 1}
+  - {r: 0.37254903, g: 0.3372549, b: 0.1764706, a: 1}
+  - {r: 0.34117648, g: 0.29411766, b: 0.06666667, a: 1}
+  - {r: 0.53333336, g: 0.44313726, b: 0, a: 1}
+  - {r: 0.8980392, g: 0.9882353, b: 0.3882353, a: 1}
+  - {r: 0.81960785, g: 0.91764706, b: 0.28235295, a: 1}
+  - {r: 0.75686276, g: 0.8745098, b: 0.11372549, a: 1}
+  - {r: 0.50980395, g: 0.4745098, b: 0.8235294, a: 1}
+  - {r: 0.26666668, g: 0.24705882, b: 0.3647059, a: 1}
+  - {r: 0.22352941, g: 0.17254902, b: 0.38039216, a: 1}
+  - {r: 0.72156864, g: 0.40784314, b: 0.3019608, a: 1}
+  - {r: 0.5803922, g: 0.36078432, b: 0.7019608, a: 1}
+  - {r: 0.43137255, g: 0.24313726, b: 0.53333336, a: 1}
+  - {r: 0.65882355, g: 0.21568628, b: 0.88235295, a: 1}
+  - {r: 0.5686275, g: 0.30980393, b: 0.7019608, a: 1}
+  - {r: 0.67058825, g: 0.69411767, b: 0.64705884, a: 1}
+  - {r: 0.78039217, g: 0.7921569, b: 0.75686276, a: 1}
+  - {r: 0.7137255, g: 0.8117647, b: 0.59607846, a: 1}
+  - {r: 0.8784314, g: 0.6666667, b: 0.80784315, a: 1}
+  - {r: 0.6627451, g: 0.70980394, b: 0.8745098, a: 1}
+  - {r: 0.67058825, g: 0.8745098, b: 0.85882354, a: 1}
+  - {r: 0.8039216, g: 0.9098039, b: 0.9764706, a: 1}
+  - {r: 0.9137255, g: 0.96862745, b: 0.59607846, a: 1}
+  - {r: 0.17254902, g: 0.8117647, b: 0.4862745, a: 1}
+  - {r: 0.23921569, g: 0.6784314, b: 0.45882353, a: 1}
+  - {r: 0.06666667, g: 0.85490197, b: 0.45490196, a: 1}
+  - {r: 0.35686275, g: 0.8784314, b: 0.61960787, a: 1}
+  - {r: 0.02745098, g: 0.26666668, b: 0.23921569, a: 1}
+  - {r: 0.18039216, g: 0.4117647, b: 0.3882353, a: 1}
+  - {r: 0.4117647, g: 0.18431373, b: 0.18039216, a: 1}
+  - {r: 0.44705883, g: 0.27450982, b: 0.27058825, a: 1}
+  - {r: 0.6745098, g: 0.39215687, b: 0.39607844, a: 1}
+  - {r: 0.65882355, g: 0.28235295, b: 0.28627452, a: 1}
+  - {r: 0.8235294, g: 0.46666667, b: 0.4627451, a: 1}
+  - {r: 0.69411767, g: 0.4117647, b: 0.84313726, a: 1}
+  - {r: 0.5764706, g: 0.3372549, b: 0.40784314, a: 1}
+  - {r: 0.5058824, g: 0.23529412, b: 0.31764707, a: 1}
+  - {r: 0.53333336, g: 0.22745098, b: 0.22745098, a: 1}
+  - {r: 0.25882354, g: 0.39607844, b: 0.30980393, a: 1}
+  - {r: 0.15686275, g: 0.32941177, b: 0.22352941, a: 1}
+  - {r: 0.1764706, g: 0.4, b: 0.2627451, a: 1}
+  - {r: 0.3254902, g: 0.11764706, b: 0, a: 1}
+  - {r: 0.47843137, g: 0.1882353, b: 0, a: 1}
+  - {r: 0.46666667, g: 0.35686275, b: 0.27450982, a: 1}
+  - {r: 0.29411766, g: 0.19607843, b: 0.11764706, a: 1}
+  - {r: 0.26666668, g: 0.06666667, b: 0.1254902, a: 1}
+  - {r: 0.2509804, g: 0.13333334, b: 0.16470589, a: 1}
+  - {r: 0.99215686, g: 0.38039216, b: 0.39215687, a: 1}
+  - {r: 0.8745098, g: 0.5686275, b: 0.49019608, a: 1}
+  - {r: 0.98039216, g: 0.60784316, b: 0.5372549, a: 1}
+  - {r: 0.35686275, g: 0.3372549, b: 0.32156864, a: 1}
+  - {r: 0.2627451, g: 0.23921569, b: 0.23921569, a: 1}
+  - {r: 0.1882353, g: 0.17254902, b: 0.16862746, a: 1}
+  - {r: 0.12156863, g: 0.101960786, b: 0.08627451, a: 1}
+  - {r: 0.39607844, g: 0.38039216, b: 0.3764706, a: 1}
+  - {r: 0.7058824, g: 1, b: 0.2, a: 1}
+  - {r: 0.6431373, g: 0.8039216, b: 0.2, a: 1}
+  - {r: 0.54901963, g: 0.74509805, b: 0.02745098, a: 1}
+  - {r: 0.48235294, g: 0.5647059, b: 0.2627451, a: 1}
+  - {r: 0.64705884, g: 0.29803923, b: 0.5568628, a: 1}
+  - {r: 0.15686275, g: 0.14509805, b: 0.6039216, a: 1}
+  - {r: 0.2784314, g: 0.26666668, b: 0.70980394, a: 1}
+  - {r: 0.2784314, g: 0.26666668, b: 0.70980394, a: 1}
+  - {r: 0.023529412, g: 0, b: 0.99607843, a: 1}
+  - {r: 0.3529412, g: 0.43137255, b: 0.94509804, a: 1}
+  - {r: 0.9607843, g: 0.24705882, b: 0.54901963, a: 1}
+  - {r: 0.98039216, g: 0.39215687, b: 0.6431373, a: 1}
+  - {r: 1, g: 0, b: 0.42352942, a: 1}
+  - {r: 0.67058825, g: 0, b: 0.36078432, a: 1}
+  - {r: 1, g: 0.2, b: 0.63529414, a: 1}
+  - {r: 0.54901963, g: 0.53333336, b: 0.52156866, a: 1}
+  - {r: 0.89411765, g: 0.6745098, b: 0.09803922, a: 1}
+  - {r: 0.8156863, g: 0.57254905, b: 0.105882354, a: 1}
+  - {r: 0.42745098, g: 0.27058825, b: 0.07058824, a: 1}
+  - {r: 0.47058824, g: 0.32156864, b: 0.12941177, a: 1}
+  - {r: 0.56078434, g: 0.38431373, b: 0.16078432, a: 1}
+  - {r: 0.6745098, g: 0.4745098, b: 0.21568628, a: 1}
+  - {r: 0.20392157, g: 0.6627451, b: 0.7019608, a: 1}
+  - {r: 0.1254902, g: 0.57254905, b: 0.6117647, a: 1}
+  - {r: 0.3137255, g: 0.80784315, b: 0.85490197, a: 1}
+  - {r: 0.5686275, g: 0.70980394, b: 0.56078434, a: 1}
+  - {r: 0.7411765, g: 1, b: 0.7176471, a: 1}
+  - {r: 0.67058825, g: 0.9764706, b: 0.6392157, a: 1}
+  - {r: 0.7411765, g: 0.7176471, b: 0.67058825, a: 1}
+  - {r: 0.87058824, g: 0.8392157, b: 0.7882353, a: 1}
+  - {r: 0.7882353, g: 0.72156864, b: 0.68235296, a: 1}
+  - {r: 0.80784315, g: 0.77254903, b: 0.74509805, a: 1}
+  - {r: 0.25490198, g: 0.6901961, b: 0.14901961, a: 1}
+  - {r: 0.38039216, g: 0.7137255, b: 0.30980393, a: 1}
+  - {r: 0.21960784, g: 0.45490196, b: 0.3137255, a: 1}
+  - {r: 0.16862746, g: 0.39215687, b: 0.49803922, a: 1}
+  - {r: 0, g: 0.12941177, b: 0.43137255, a: 1}
+  - {r: 0, g: 0.06666667, b: 0.27058825, a: 1}
+  - {r: 0.09803922, g: 0.17254902, b: 0.3019608, a: 1}
+  - {r: 0.02745098, g: 0.105882354, b: 0.2509804, a: 1}
+  skinTones:
+  - {r: 1, g: 0.8392157, b: 0.7294118, a: 1}
+  - {r: 0.98039216, g: 0.76862746, b: 0.6431373, a: 1}
+  - {r: 0.94509804, g: 0.7137255, b: 0.57254905, a: 1}
+  - {r: 0.8862745, g: 0.627451, b: 0.47843137, a: 1}
+  - {r: 0.8039216, g: 0.5411765, b: 0.39215687, a: 1}
+  - {r: 0.6901961, g: 0.4392157, b: 0.30588236, a: 1}
+  - {r: 0.57254905, g: 0.3529412, b: 0.24313726, a: 1}
+  - {r: 0.4392157, g: 0.26666668, b: 0.1882353, a: 1}
+  hairColors:
+  - {r: 0.13333334, g: 0.10980392, b: 0.11764706, a: 1}
+  - {r: 0.1882353, g: 0.13333334, b: 0.11764706, a: 1}
+  - {r: 0.2901961, g: 0.18039216, b: 0.13333334, a: 1}
+  - {r: 0.40784314, g: 0.24313726, b: 0.14901961, a: 1}
+  - {r: 0.54901963, g: 0.3372549, b: 0.1882353, a: 1}
+  - {r: 0.7372549, g: 0.5019608, b: 0.25882354, a: 1}
+  - {r: 0.8862745, g: 0.7058824, b: 0.40784314, a: 1}
+  - {r: 0.65882355, g: 0.25882354, b: 0.14901961, a: 1}
+  - {r: 0.47058824, g: 0.45490196, b: 0.47058824, a: 1}
+  - {r: 0.87058824, g: 0.8627451, b: 0.84705883, a: 1}
+  - {r: 0.20392157, g: 0.22745098, b: 0.36078432, a: 1}
+  - {r: 0.4392157, g: 0.20392157, b: 0.27450982, a: 1}

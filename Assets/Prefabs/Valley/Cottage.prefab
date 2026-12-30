@@ -1,0 +1,179 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4633701457708021590
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1452622411090617407}
+  - component: {fileID: 4907609948198458669}
+  - component: {fileID: 6373490462470953699}
+  - component: {fileID: 3190751050977531956}
+  - component: {fileID: 3563495892745256109}
+  - component: {fileID: 5758022028156437175}
+  m_Layer: 0
+  m_Name: Cottage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1452622411090617407
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4633701457708021590}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &4907609948198458669
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4633701457708021590}
+  m_Mesh: {fileID: 0}
+--- !u!23 &6373490462470953699
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4633701457708021590}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 9fd2fcc9e74f5ac4faf8fadc517e3ad2, type: 2}
+  - {fileID: 2100000, guid: c5d46e1b7871e1f45b695d69b501b887, type: 2}
+  - {fileID: 2100000, guid: 8de25b77020a23d4e8163217c6354ed1, type: 2}
+  - {fileID: 2100000, guid: e705dec24c50ba64fbb8708241f2ecb6, type: 2}
+  - {fileID: 2100000, guid: 30ed268fbef279a42b4134e1ba6d256b, type: 2}
+  - {fileID: 2100000, guid: e65a17757138e0c4fb361de9827391ea, type: 2}
+  - {fileID: 2100000, guid: 86f29a65ef11b4344bb57cec6951721f, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3190751050977531956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4633701457708021590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b117209b9347f846aed1c3709be9191, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cottage
+  seed: 62762
+  walls:
+  - {fileID: 2100000, guid: b84265e456230e34f94387af553e932b, type: 2}
+  - {fileID: 2100000, guid: 1a9e581bf1b014f4797c77fcf2ecf9ca, type: 2}
+  - {fileID: 2100000, guid: 9fd2fcc9e74f5ac4faf8fadc517e3ad2, type: 2}
+  - {fileID: 2100000, guid: b4e3cadbc320c06499c99cc35e3a2593, type: 2}
+  - {fileID: 2100000, guid: 0dac43a1d68c3574ebda2f710c9b0189, type: 2}
+  roofs:
+  - {fileID: 2100000, guid: ccaefe465c1350a43887e8377a23c472, type: 2}
+  - {fileID: 2100000, guid: c87e10e93660b644095992a6a58e11cb, type: 2}
+  - {fileID: 2100000, guid: 7308d5fb5a1717544b267d11ac4cd74d, type: 2}
+  - {fileID: 2100000, guid: 8de25b77020a23d4e8163217c6354ed1, type: 2}
+  accents:
+  - {fileID: 2100000, guid: e65a17757138e0c4fb361de9827391ea, type: 2}
+  - {fileID: 2100000, guid: 6a5269e036eb02e439e7df260697623d, type: 2}
+  - {fileID: 2100000, guid: 45a2708bc82a0cd47874e3076f1662cc, type: 2}
+  - {fileID: 2100000, guid: f8b179de96d6f3d448f22723848cf6cb, type: 2}
+  - {fileID: 2100000, guid: 73ac9c6eab210a3408ccb81ad92b5ce8, type: 2}
+  wood: {fileID: 2100000, guid: c5d46e1b7871e1f45b695d69b501b887, type: 2}
+  stone: {fileID: 2100000, guid: e705dec24c50ba64fbb8708241f2ecb6, type: 2}
+  glass: {fileID: 2100000, guid: 30ed268fbef279a42b4134e1ba6d256b, type: 2}
+  plants: {fileID: 2100000, guid: 86f29a65ef11b4344bb57cec6951721f, type: 2}
+  mainCollider: {fileID: 3563495892745256109}
+  wingCollider: {fileID: 5758022028156437175}
+--- !u!65 &3563495892745256109
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4633701457708021590}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5.4573374, y: 2.3782983, z: 4.785282}
+  m_Center: {x: 0, y: 1.1891491, z: 0}
+--- !u!65 &5758022028156437175
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4633701457708021590}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.806027, y: 2.0282984, z: 3.4727566}
+  m_Center: {x: 3.931682, y: 1.0141492, z: -0.3097824}
