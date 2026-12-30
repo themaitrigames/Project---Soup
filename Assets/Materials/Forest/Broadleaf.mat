@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Broadleaf
-  m_Shader: {fileID: 4800000, guid: d5ec9017c669db14cade0f4b5b023962, type: 3}
+  m_Shader: {fileID: 4800000, guid: ccfad34c70019944ea3c5fbae96ada04, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -32,10 +32,12 @@ Material:
     - _Cutoff: 0.4
     - _Glow: 0.5
     - _Picture: 0
-    - _Variation: 0.3
+    - _Scallop: 4.2
+    - _Variation: 0.5
     - _Wind: 1
     m_Colors:
-    - _Dark: {r: 0.1, g: 0.32, b: 0.13, a: 1}
-    - _Light: {r: 0.46, g: 0.72, b: 0.2, a: 1}
+    - _Dark: {r: 0.10980392, g: 0.4509804, b: 0.32941177, a: 1}
+    - _Light: {r: 0.69411767, g: 0.8666667, b: 0.3137255, a: 1}
+    - _Middle: {r: 0.36078432, g: 0.69803923, b: 0.3137255, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

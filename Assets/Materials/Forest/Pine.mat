@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Pine
-  m_Shader: {fileID: 4800000, guid: d5ec9017c669db14cade0f4b5b023962, type: 3}
+  m_Shader: {fileID: 4800000, guid: ccfad34c70019944ea3c5fbae96ada04, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -32,10 +32,12 @@ Material:
     - _Cutoff: 0.4
     - _Glow: 0.5
     - _Picture: 0
-    - _Variation: 0.25
+    - _Scallop: 4
+    - _Variation: 0.4
     - _Wind: 1
     m_Colors:
-    - _Dark: {r: 0.05, g: 0.24, b: 0.19, a: 1}
-    - _Light: {r: 0.25, g: 0.56, b: 0.36, a: 1}
+    - _Dark: {r: 0.078431375, g: 0.36078432, b: 0.36078432, a: 1}
+    - _Light: {r: 0.38431373, g: 0.72156864, b: 0.4392157, a: 1}
+    - _Middle: {r: 0.1882353, g: 0.5568628, b: 0.41568628, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

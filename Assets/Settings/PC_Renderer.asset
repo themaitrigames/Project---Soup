@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OutlineFeature
   m_Active: 1
   shader: {fileID: 4800000, guid: c22f734ac5e178a49859c9e96c94dcae, type: 3}
-  color: {r: 0.24, g: 0.17, b: 0.22, a: 1}
-  width: 1.2
-  fade: {x: 18, y: 60}
+  color: {r: 0.1, g: 0.075, b: 0.11, a: 1}
+  width: 1.7
+  fade: {x: 50, y: 170}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0

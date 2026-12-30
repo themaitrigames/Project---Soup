@@ -105,7 +105,7 @@ public class Cottage : MonoBehaviour
         {
             float half = width / 2f + overhang * 0.8f;
             float sag = 0.13f * (1f - x * x / (half * half)) * (1f - 0.6f * t);
-            float y = Mathf.Lerp(ridge, eave, 1f - Mathf.Pow(1f - t, 1.3f)) - sag;
+            float y = Mathf.Lerp(ridge, eave, 1f - Mathf.Pow(1f - t, 1.55f)) - sag;
             return center + new Vector3(x, y, side * t * (depth / 2f + overhang));
         }
 
@@ -192,16 +192,16 @@ public class Cottage : MonoBehaviour
         for (int sx = -1; sx <= 1; sx += 2)
         {
             for (int sz = -1; sz <= 1; sz += 2)
-                AddBeam(Wood, c + new Vector3(sx * x, 0.36f, sz * z), c + new Vector3(sx * x, top + 0.02f, sz * z), 0.24f, 0.24f, Vector3.forward);
+                AddBeam(Wood, c + new Vector3(sx * x, 0.36f, sz * z), c + new Vector3(sx * x, top + 0.02f, sz * z), 0.32f, 0.32f, Vector3.forward);
             if (sx < 0 ? !leftGable : !rightGable) continue;
-            AddBeam(Wood, c + new Vector3(sx * x, top - 0.02f, -z), c + new Vector3(sx * x, top - 0.02f, z), 0.2f, 0.18f, Vector3.up);
+            AddBeam(Wood, c + new Vector3(sx * x, top - 0.02f, -z), c + new Vector3(sx * x, top - 0.02f, z), 0.24f, 0.24f, Vector3.up);
             for (int sz = -1; sz <= 1; sz += 2)
-                AddBeam(Wood, c + new Vector3(sx * x, top, sz * z * 0.52f), c + new Vector3(sx * x, b.RoofHeight(x, z * 0.16f) - 0.1f, sz * z * 0.16f), 0.13f, 0.13f, Vector3.right);
+                AddBeam(Wood, c + new Vector3(sx * x, top, sz * z * 0.52f), c + new Vector3(sx * x, b.RoofHeight(x, z * 0.16f) - 0.1f, sz * z * 0.16f), 0.16f, 0.16f, Vector3.right);
         }
         for (int sz = -1; sz <= 1; sz += 2)
-            AddBeam(Wood, c + new Vector3(-x, top - 0.08f, sz * z), c + new Vector3(x, top - 0.08f, sz * z), 0.18f, 0.18f, Vector3.up);
+            AddBeam(Wood, c + new Vector3(-x, top - 0.08f, sz * z), c + new Vector3(x, top - 0.08f, sz * z), 0.22f, 0.22f, Vector3.up);
 
-        // Roof: boards underneath, a trim along the edges, then rows of tiles.
+        // Roof: boards underneath, a trim along the edges, then a sheet of painted tiles.
         float half = x + b.overhang * 0.8f;
         const int steps = 8;
         for (int side = -1; side <= 1; side += 2)
@@ -214,11 +214,10 @@ public class Cottage : MonoBehaviour
                 for (int j = 0; j < 6; j++)
                 {
                     float x0 = Mathf.Lerp(-half, half, j / 6f), x1 = Mathf.Lerp(-half, half, (j + 1f) / 6f);
-                    AddQuad(Roof, b.RoofPoint(x0, t0, s), b.RoofPoint(x1, t0, s), b.RoofPoint(x1, t1, s), b.RoofPoint(x0, t1, s), up, 0.5f);
                     AddQuad(Wood, b.RoofPoint(x0, t0, s) + down, b.RoofPoint(x1, t0, s) + down, b.RoofPoint(x1, t1, s) + down, b.RoofPoint(x0, t1, s) + down, -up, 0.6f);
                 }
                 for (int e = -1; e <= 1; e += 2)
-                    AddBeam(Wood, b.RoofPoint(e * half, t0, s) + down * 0.6f, b.RoofPoint(e * half, t1, s) + down * 0.6f, 0.09f, 0.2f, up);
+                    AddBeam(Wood, b.RoofPoint(e * half, t0, s) + down * 0.6f, b.RoofPoint(e * half, t1, s) + down * 0.4f, 0.13f, 0.28f, up);
             }
             AddTiles((px, t) => b.RoofPoint(px, t, s), half, Mathf.RoundToInt((b.depth / 2f + b.overhang) * 3.1f));
         }
@@ -232,44 +231,42 @@ public class Cottage : MonoBehaviour
         }
     }
 
-    // Overlapping, round-ended tiles laid on a surface given as (x, t), where t = 1 is the lower edge.
+    // A sheet of painted tiles on a surface given as (x, t), where t = 1 is the lower edge.
     void AddTiles(Func<float, float, Vector3> surface, float half, int rows)
     {
+        // Every tile used to be a model with six random numbers. They are still drawn, so that each seed
+        // keeps giving the same cottage.
         int columns = Mathf.RoundToInt(half * 2f / 0.36f);
         for (int row = 0; row < rows; row++)
         for (int column = 0; column <= columns; column++)
         {
-            float x0 = Mathf.Lerp(-half, half, (column - (row % 2) * 0.5f) / columns), x1 = Mathf.Lerp(-half, half, (column + 1f - (row % 2) * 0.5f) / columns);
-            x0 = Mathf.Max(x0, -half);
-            x1 = Mathf.Min(x1, half);
-            if (x1 - x0 < 0.05f) continue;
-            float low = (row + 1f) / rows + Range(0f, 0.012f), high = Mathf.Max(0f, (row - 0.35f) / rows);
-            float middle = (x0 + x1) / 2f, gap = 0.012f;
-            Vector3 along = (surface(x1, low) - surface(x0, low)).normalized, slope = (surface(middle, low) - surface(middle, high)).normalized;
-            Vector3 up = Vector3.Cross(along, slope);
-            if (up.y < 0f) up = -up;
-            float lift = 0.055f + Range(0f, 0.018f);
-            Vector3 tilt = (up + along * Range(-0.07f, 0.07f) + slope * Range(-0.05f, 0.05f)).normalized;
-            var patch = new Vector2(Range(0f, 1f), Range(0f, 1f)); // Each tile gets its own bit of the texture, so tones vary.
+            float x0 = Mathf.Max(Mathf.Lerp(-half, half, (column - (row % 2) * 0.5f) / columns), -half);
+            float x1 = Mathf.Min(Mathf.Lerp(-half, half, (column + 1f - (row % 2) * 0.5f) / columns), half);
+            for (int i = 0; i < 6 && x1 - x0 >= 0.05f; i++) random.NextDouble();
+        }
 
-            // Outline: two top corners, then a rounded lower edge.
-            const int round = 5;
-            var outline = new Vector3[round + 3];
-            outline[0] = surface(x0 + gap, high) + up * 0.012f;
-            for (int i = 0; i <= round; i++)
+        const int steps = 10, parts = 6;
+        const float metres = 2.6f; // Size of the texture.
+        float down = 0f;
+        for (int i = 0; i < steps; i++)
+        {
+            float t0 = (float)i / steps, t1 = (i + 1f) / steps, next = down + Vector3.Distance(surface(0f, t0), surface(0f, t1));
+            for (int j = 0; j < parts; j++)
             {
-                float a = (float)i / round, drop = 0.075f * (1f - Mathf.Pow(Mathf.Abs(2f * a - 1f), 2.4f));
-                outline[i + 1] = Vector3.Lerp(surface(x0 + gap, low), surface(x1 - gap, low), a) + slope * (drop - 0.05f) + up * lift;
+                float x0 = Mathf.Lerp(-half, half, (float)j / parts), x1 = Mathf.Lerp(-half, half, (j + 1f) / parts);
+                Vector3 a = surface(x0, t0), b = surface(x1, t0), c = surface(x1, t1), d = surface(x0, t1);
+                Vector3 up = Vector3.Cross(b - a, d - a).normalized;
+                if (up.y < 0f) up = -up;
+                Vector3 lift = up * 0.07f;
+                int first = AddVertex(a + lift, up, new Vector2(x0, -down) / metres);
+                AddVertex(b + lift, up, new Vector2(x1, -down) / metres);
+                AddVertex(c + lift, up, new Vector2(x1, -next) / metres);
+                AddVertex(d + lift, up, new Vector2(x0, -next) / metres);
+                AddTriangle(Roof, first, first + 1, first + 2, up);
+                AddTriangle(Roof, first, first + 2, first + 3, up);
+                if (i == steps - 1) AddQuad(Roof, d + lift, c + lift, c - up * 0.05f, d - up * 0.05f, d - a, 0.02f); // The thickness of the eave.
             }
-            outline[round + 2] = surface(x1 - gap, high) + up * 0.012f;
-
-            int first = vertices.Count;
-            foreach (Vector3 p in outline) AddVertex(p, tilt, patch + new Vector2(Vector3.Dot(p - outline[0], along), -Vector3.Dot(p - outline[0], slope)) * 0.35f);
-            for (int i = 1; i < outline.Length - 1; i++) AddTriangle(Roof, first, first + i, first + i + 1, up);
-
-            // The thickness you see from below.
-            for (int i = 1; i <= round; i++)
-                AddQuad(Roof, outline[i], outline[i + 1], outline[i + 1] - up * 0.05f, outline[i] - up * 0.05f, slope, 0.35f);
+            down = next;
         }
     }
 
@@ -310,7 +307,6 @@ public class Cottage : MonoBehaviour
         Vector3 Cover(float x, float t) => foot + new Vector3(x, 2.62f - 0.42f * t + 0.05f * t * t, 0.02f + 1.05f * t);
         const float half = 0.95f;
         AddQuad(Wood, Cover(-half, 0f), Cover(half, 0f), Cover(half, 1f), Cover(-half, 1f), Vector3.down, 0.6f);
-        AddQuad(Roof, Cover(-half, 0f), Cover(half, 0f), Cover(half, 1f), Cover(-half, 1f), Vector3.up, 0.5f);
         AddTiles(Cover, half, 4);
         for (int side = -1; side <= 1; side += 2)
         {
@@ -329,12 +325,12 @@ public class Cottage : MonoBehaviour
         float w = width / 2f, h = height / 2f;
 
         AddQuad(Glass, At(-w, -h, 0.02f), At(w, -h, 0.02f), At(w, h, 0.02f), At(-w, h, 0.02f), facing, 1f);
-        AddBeam(Wood, At(-w - 0.05f, h + 0.03f, 0.05f), At(w + 0.05f, h + 0.03f, 0.05f), 0.14f, 0.1f, up);
+        AddBeam(Wood, At(-w - 0.05f, h + 0.03f, 0.05f), At(w + 0.05f, h + 0.03f, 0.05f), 0.18f, 0.13f, up);
         AddBeam(Wood, At(-w, -h, 0.05f), At(-w, h, 0.05f), 0.09f, 0.11f, facing);
         AddBeam(Wood, At(w, -h, 0.05f), At(w, h, 0.05f), 0.09f, 0.11f, facing);
         AddBeam(Wood, At(0f, -h, 0.035f), At(0f, h, 0.035f), 0.045f, 0.06f, facing);
         AddBeam(Wood, At(-w, h * 0.12f, 0.035f), At(w, h * 0.12f, 0.035f), 0.06f, 0.045f, up);
-        AddBeam(Wood, At(-w - 0.1f, -h - 0.04f, 0.08f), At(w + 0.1f, -h - 0.04f, 0.08f), 0.22f, 0.08f, up);
+        AddBeam(Wood, At(-w - 0.1f, -h - 0.04f, 0.08f), At(w + 0.1f, -h - 0.04f, 0.08f), 0.24f, 0.13f, up);
 
         for (int side = -1; shutters && side <= 1; side += 2)
         {
@@ -380,8 +376,8 @@ public class Cottage : MonoBehaviour
     void AddChimney(Vector3 foot, float from, float to)
     {
         Vector3 z = Vector3.forward;
-        AddBeam(Stone, foot + Vector3.up * from, foot + Vector3.up * to, 0.72f, 0.62f, z, 0.05f);
-        AddBeam(Stone, foot + Vector3.up * to, foot + Vector3.up * (to + 0.14f), 0.88f, 0.78f, z, 0.05f);
+        AddBeam(Wall, foot + Vector3.up * from, foot + Vector3.up * to, 0.72f, 0.62f, z, 0.05f);
+        AddBeam(Wall, foot + Vector3.up * to, foot + Vector3.up * (to + 0.14f), 0.88f, 0.78f, z, 0.05f);
         for (int side = -1; side <= 1; side += 2)
         {
             Vector3 pot = foot + new Vector3(side * 0.17f, to + 0.12f, 0f);

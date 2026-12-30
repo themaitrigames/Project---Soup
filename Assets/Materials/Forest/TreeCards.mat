@@ -19,7 +19,8 @@ Material:
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
-  disabledShaderPasses: []
+  disabledShaderPasses:
+  - OutlineMask
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -33,7 +34,7 @@ Material:
     - _Cutoff: 0.4
     - _Glow: 0.45
     - _Picture: 1
-    - _Variation: 0.28
+    - _Variation: 0.18
     - _Wind: 1
     m_Colors:
     - _Dark: {r: 0, g: 0, b: 0, a: 1}

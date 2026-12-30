@@ -4,13 +4,10 @@ Shader "Valley/Water"
 {
     Properties
     {
-        _Shallow ("Shallow colour", Color) = (0.42, 0.68, 0.58, 1)
-        _Deep ("Deep colour", Color) = (0.09, 0.36, 0.36, 1)
-        _SkyLow ("Reflected sky, low", Color) = (0.72, 0.89, 0.98, 1)
-        _SkyHigh ("Reflected sky, high", Color) = (0.25, 0.56, 0.93, 1)
-        _Foam ("Foam colour", Color) = (0.93, 0.97, 0.96, 1)
-        [Normal] _NormalMap ("Ripples", 2D) = "bump" {}
-        _Ripples ("Ripple strength", Range(0, 1)) = 0.35
+        _Shallow ("Shallow colour", Color) = (0.42, 0.80, 0.93, 1)
+        _Deep ("Deep colour", Color) = (0.17, 0.58, 0.88, 1)
+        _Paddy ("Paddy colour", Color) = (0.50, 0.82, 0.86, 1)
+        _Foam ("Foam colour", Color) = (0.95, 0.99, 1, 1)
         _Speed ("Current speed", Range(0, 3)) = 1
     }
     SubShader
@@ -25,17 +22,13 @@ Shader "Valley/Water"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
-            #pragma multi_compile_fog
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #include "Toon.hlsl"
 
-            TEXTURE2D(_NormalMap);
-            SAMPLER(sampler_NormalMap);
             CBUFFER_START(UnityPerMaterial)
-                float4 _NormalMap_ST;
-                half4 _Shallow, _Deep, _SkyLow, _SkyHigh, _Foam;
-                half _Ripples, _Speed;
+                half4 _Shallow, _Deep, _Paddy, _Foam;
+                half _Speed;
             CBUFFER_END
 
             struct Attributes
@@ -49,7 +42,7 @@ Shader "Valley/Water"
             {
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
-                float3 currentAndFog : TEXCOORD1;
+                float2 current : TEXCOORD1;
                 float2 depthAndPaddy : TEXCOORD2;
             };
 
@@ -58,61 +51,50 @@ Shader "Valley/Water"
                 Varyings output;
                 output.positionWS = TransformObjectToWorld(input.position.xyz);
                 output.positionCS = TransformWorldToHClip(output.positionWS);
-                output.currentAndFog = float3(input.current, ComputeFogFactor(output.positionCS.z));
+                output.current = input.current;
                 output.depthAndPaddy = input.color.rb;
                 return output;
             }
 
-            half2 Ripple(float2 uv)
+            // Long strokes that drift along the current. Two copies fade in and out so they never stretch.
+            half Drift(float2 position, float2 current, float2 along)
             {
-                return UnpackNormal(SAMPLE_TEXTURE2D(_NormalMap, sampler_NormalMap, uv)).xy;
-            }
-
-            // Drifts the ripples along the current. Two copies fade in and out so they never stretch.
-            half2 Flow(float2 position, float2 current, float scale)
-            {
-                float time = _Time.y * 0.35 * _Speed;
+                float time = _Time.y * 0.3 * _Speed;
                 float a = frac(time), b = frac(time + 0.5);
-                half2 first = Ripple((position - current * a * 2.6) * scale);
-                half2 second = Ripple((position - current * b * 2.6) * scale + 0.37);
-                return lerp(first, second, abs(1 - 2 * a));
+                float2 across = float2(-along.y, along.x);
+                float2 first = position - current * a * 2.6, second = position - current * b * 2.6 + 11;
+                half one = ToonNoise(float2(dot(first, along) * 0.4, dot(first, across) * 2.1)), two = ToonNoise(float2(dot(second, along) * 0.45, dot(second, across) * 2.1));
+                return lerp(one, two, abs(1 - 2 * a));
             }
 
             half4 Frag(Varyings input) : SV_Target
             {
-                float2 position = input.positionWS.xz, current = input.currentAndFog.xy;
+                float2 position = input.positionWS.xz, current = input.current;
                 float depth = input.depthAndPaddy.x;
                 half paddy = input.depthAndPaddy.y;
+                const float2 along = float2(0.17, 0.985); // Down the valley. One direction everywhere, or the strokes would swirl.
 
-                half2 ripple = Flow(position, current, 0.16) + 0.6 * Flow(position + 7.3, current, 0.41);
-                ripple += 0.4 * Ripple(position * 0.09 + _Time.y * float2(0.011, 0.007)); // A light breeze.
-                float3 view = GetWorldSpaceNormalizeViewDir(input.positionWS);
-                half calm = saturate(1.4 - length(_WorldSpaceCameraPos - input.positionWS) / 160) * lerp(1, 0.4, paddy);
-                half3 normal = normalize(half3(ripple.x * _Ripples * calm, 1, ripple.y * _Ripples * calm));
+                half strokes = Drift(position, current, along);
+                float near = saturate(1.3 - distance(input.positionWS, _WorldSpaceCameraPos) / 90);
+                half murk = smoothstep(0.58, 0.62, depth + (strokes - 0.5) * 0.5);
+                half3 color = lerp(lerp(_Shallow.rgb, _Deep.rgb, murk), _Paddy.rgb, paddy);
+                color = lerp(color, lerp(color, 1, 0.42), smoothstep(0.74, 0.755, strokes) * near);
+                color *= lerp(1, half3(0.80, 0.90, 0.95), smoothstep(0.30, 0.28, strokes) * near);
 
-                Light light = GetMainLight(TransformWorldToShadowCoord(input.positionWS), input.positionWS, half4(1, 1, 1, 1));
-                half open = smoothstep(0.3, 0.7, light.shadowAttenuation) * CloudShadow(input.positionWS);
-                half3 brightness = lerp(SkyLight(half3(0, 1, 0)) * half3(0.75, 0.82, 1.05), light.color * 0.8 + SkyLight(half3(0, 1, 0)) * 0.35, open);
+                // White foam where the water meets the shore, and a few flecks on the current.
+                half pattern = ToonNoise(position * 2.3 + _Time.y * 0.25);
+                half foam = smoothstep(0.075, 0.068, depth - pattern * 0.09) * (1 - 0.6 * paddy);
+                foam = max(foam, smoothstep(0.86, 0.87, strokes) * saturate(length(current) - 0.3) * near * (1 - paddy));
+                color = lerp(color, _Foam.rgb, foam);
+                half lit = Sunlight(input.positionWS);
+                color = lerp(color, _Foam.rgb, RainRings(input.positionWS) * 0.7);
+                color *= lerp(half3(0.34, 0.55, 0.78), 1, lit);
 
-                // Depth in three flat steps with soft borders.
-                half murk = smoothstep(0.18, 0.34, depth) * 0.5 + smoothstep(0.75, 1.05, depth) * 0.5;
-                half3 body = lerp(_Shallow.rgb, _Deep.rgb, murk) * brightness;
-
-                half fresnel = 0.05 + 0.75 * pow(1 - saturate(dot(normal, view)), 3);
-                half3 bounce = reflect(-view, normal);
-                half3 mirror = lerp(_SkyLow.rgb, _SkyHigh.rgb, smoothstep(0.05, 0.6, bounce.y)) * lerp(0.7, 1, open);
-                half sparkle = smoothstep(0.972, 0.98, dot(normal, normalize(light.direction + view))) * open;
-                half3 color = lerp(body, mirror, fresnel) + light.color * sparkle * 0.7;
-                half alpha = saturate(lerp(0.45, 0.94, murk) + fresnel * 0.5 + sparkle);
-
-                // Foam where the water meets the shore, with a few streaks on the current.
-                half pattern = 0.5 + ripple.x * 0.9 + ripple.y * 0.5;
-                half foam = smoothstep(0.075, 0.055, depth - pattern * 0.08) * 0.8;
-                foam = max(foam, smoothstep(0.98, 1.02, pattern) * saturate(length(current) - 0.4) * 0.45) * (1 - paddy);
-                color = lerp(color, _Foam.rgb * brightness, foam);
-                alpha = max(alpha, foam) * smoothstep(0, 0.035, depth);
-
-                return half4(MixFog(color, input.currentAndFog.z), alpha);
+                // Ice grows from the shore. The shallow paddies freeze over.
+                half frost = ToonNoise(position * 0.8) * 0.6 + ToonNoise(position * 2.9) * 0.4;
+                half ice = _Weather.x > 0 ? smoothstep(0, 0.02, _Weather.x * (0.78 + paddy) - depth * 0.9 - frost * 0.22 - 0.05) : 0;
+                color = lerp(color, lerp(half3(0.50, 0.74, 0.92) * lerp(0.6, 1, lit), SnowColor(lit), smoothstep(0.44, 0.46, frost)), ice);
+                return half4(Haze(color, input.positionWS), smoothstep(0, 0.03, depth) * lerp(0.92, 1, foam));
             }
             ENDHLSL
         }

@@ -1,5 +1,4 @@
-// Anime sky: a clean blue gradient, a soft sun and painted clouds that drift slowly.
-// Cloud texture: red is how sunlit a cloud is, green its shape, blue thin high cloud.
+// A flat, deep blue sky. The clouds are models, see Cloud.shader.
 Shader "Valley/Sky"
 {
     Properties
@@ -7,10 +6,6 @@ Shader "Valley/Sky"
         _Zenith ("Top", Color) = (0.10, 0.33, 0.80, 1)
         _Middle ("Middle", Color) = (0.30, 0.62, 0.96, 1)
         _Horizon ("Horizon", Color) = (0.74, 0.90, 0.99, 1)
-        _CloudLight ("Cloud, sunny side", Color) = (1, 0.99, 0.96, 1)
-        _CloudShade ("Cloud, shaded side", Color) = (0.62, 0.74, 0.93, 1)
-        [NoScaleOffset] _Clouds ("Clouds", 2D) = "black" {}
-        _Drift ("Cloud speed", Range(0, 5)) = 1
     }
     SubShader
     {
@@ -23,11 +18,10 @@ Shader "Valley/Sky"
             #pragma vertex Vert
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Toon.hlsl"
 
-            TEXTURE2D(_Clouds); SAMPLER(sampler_Clouds);
             CBUFFER_START(UnityPerMaterial)
-                half4 _Zenith, _Middle, _Horizon, _CloudLight, _CloudShade;
-                half _Drift;
+                half4 _Zenith, _Middle, _Horizon;
             CBUFFER_END
 
             struct Varyings
@@ -44,6 +38,39 @@ Shader "Valley/Sky"
                 return output;
             }
 
+            // Bands of colour from inside to outside.
+            half3 Rainbow(float3 direction, float radius, float width)
+            {
+                // A real one would sit too low behind the hills at this height of the sun, so its middle is lifted.
+                float3 middle = normalize(float3(-_MainLightPosition.x, -0.12, -_MainLightPosition.z));
+                float across = (degrees(acos(dot(direction, middle))) - radius) / width + 0.5;
+                half3 color = saturate(1.6 - abs(across * 5 - float3(3.9, 2.4, 1.1)) * float3(0.95, 0.9, 0.9));
+                return color * smoothstep(0, 0.15, across) * smoothstep(1, 0.85, across);
+            }
+
+            // A crooked line made of straight pieces.
+            float Crooked(float along, float seed)
+            {
+                float piece = floor(along);
+                return lerp(ToonHash(float2(piece, seed)), ToonHash(float2(piece + 1, seed)), along - piece) - 0.5;
+            }
+
+            // The bolt with one branch: x is the bright core, y the glow around it.
+            half2 Bolt(float3 direction)
+            {
+                float2 ahead = _Lightning.xy;
+                float depth = dot(direction.xz, ahead);
+                if (depth < 0.2) return 0;
+                float across = dot(direction.xz, float2(-ahead.y, ahead.x)) / depth, up = direction.y / depth, seed = _Lightning.w;
+                float path = Crooked(up * 7, seed) * 0.22 + Crooked(up * 26, seed + 3) * 0.07;
+                float away = abs(across - path);
+                float fork = 0.30 + 0.2 * ToonHash(float2(seed, 9)), below = fork - up;
+                float side = Crooked(fork * 7, seed) * 0.22 + (ToonHash(float2(seed, 5)) > 0.5 ? 0.75 : -0.75) * below + Crooked(up * 30, seed + 7) * 0.06;
+                float branch = below > 0 && below < 0.2 ? abs(across - side) + below * 0.012 : 9;
+                half top = smoothstep(0.95, 0.60, up);
+                return half2(max(smoothstep(0.0055, 0.0025, away), smoothstep(0.0035, 0.0012, branch)), exp(-away * 14) * 0.55) * top;
+            }
+
             half4 Frag(Varyings input) : SV_Target
             {
                 float3 direction = normalize(input.direction);
@@ -52,26 +79,25 @@ Shader "Valley/Sky"
                 color = lerp(color, _Zenith.rgb, smoothstep(0.18, 0.95, height));
 
                 float toSun = saturate(dot(direction, _MainLightPosition.xyz));
-                color += half3(1, 0.86, 0.62) * (pow(toSun, 90) * 0.45 + pow(toSun, 9) * 0.16);
+                color += half3(1, 0.86, 0.62) * (pow(toSun, 90) * 0.30 + pow(toSun, 9) * 0.05);
                 color = lerp(color, half3(1.5, 1.42, 1.25), smoothstep(0.9988, 0.9993, toSun));
 
-                // Clouds wrap around the horizon. Mip 0 avoids a seam behind the viewer.
-                float around = atan2(direction.x, direction.z) * 0.1591549, up = asin(clamp(height, -1, 1));
-                float time = _Time.y * 0.00035 * _Drift;
-                half3 low = SAMPLE_TEXTURE2D_LOD(_Clouds, sampler_Clouds, float2(around * 2 + 0.31 + time * 0.6, (up + 0.01) / 0.42), 0).rgb;
-                half3 high = SAMPLE_TEXTURE2D_LOD(_Clouds, sampler_Clouds, float2(around + time, (up - 0.03) / 0.92), 0).rgb;
-                high *= step(up, 0.94);
-                low *= step(up, 0.40);
-                half wisps = SAMPLE_TEXTURE2D_LOD(_Clouds, sampler_Clouds, float2(around * 2 - time * 1.6, up / 1.3), 0).b;
-                color = lerp(color, 1, wisps * 0.38 * smoothstep(0.12, 0.5, height) * step(up, 1.29));
+                // A grey day: one soft blanket of cloud from horizon to horizon.
+                float2 place = direction.xz / (max(height, 0) + 0.22) * 1.6 + _Time.y * float2(0.010, 0.004);
+                half blanket = ToonNoise(place) * 0.55 + ToonNoise(place * 2.3 + 5) * 0.3 + ToonNoise(place * 5.1) * 0.15;
+                half3 bright = lerp(half3(0.40, 0.50, 0.60), half3(0.66, 0.74, 0.83), _Weather.x), dark = lerp(half3(0.17, 0.23, 0.31), half3(0.46, 0.55, 0.68), _Weather.x);
+                half3 grey = lerp(dark, bright, smoothstep(0.32, 0.66, blanket));
+                grey = lerp(grey, bright, smoothstep(0.35, 0.02, height));
+                color = lerp(color, grey, smoothstep(0.15, 0.85, _Weather.z));
+                if (_Falling.z > 0) color += (Rainbow(direction, 46, 6.5) * 0.34 + Rainbow(direction, 57, 6).bgr * 0.06) * _Falling.z;
 
-                half3 lit = _CloudLight.rgb + half3(1, 0.85, 0.6) * pow(toSun, 6) * 0.25;
-                half3 far = lerp(lerp(_CloudShade.rgb, lit, low.r), _Horizon.rgb, 0.45);
-                color = lerp(color, far, low.g * 0.85);
-                half3 near = lerp(lerp(_CloudShade.rgb, lit, high.r), _Horizon.rgb, 0.5 * smoothstep(0.22, 0.0, height));
-                color = lerp(color, near, high.g);
-
-                color = lerp(color, _Horizon.rgb, smoothstep(0.02, -0.03, height));
+                color = lerp(color, lerp(_Horizon.rgb, bright, smoothstep(0.15, 0.85, _Weather.z)), smoothstep(0.02, -0.03, height));
+                if (_Lightning.z > 0)
+                {
+                    half2 bolt = Bolt(direction);
+                    color += _Lightning.z * half3(0.55, 0.65, 0.90) * (0.30 + bolt.y);
+                    color = lerp(color, half3(1.35, 1.40, 1.60), bolt.x * saturate(_Lightning.z * 2.5));
+                }
                 return half4(color, 1);
             }
             ENDHLSL

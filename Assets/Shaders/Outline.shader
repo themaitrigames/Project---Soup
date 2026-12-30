@@ -35,7 +35,7 @@ Shader "Hidden/Valley/Outline"
 
                 float raw = SampleSceneDepth(uv), depth = LinearEyeDepth(raw, _ZBufferParams);
                 float reach = lerp(1, 0.4, here.b); // Thin leaves would turn into dark clumps further away.
-                float strength = smoothstep(_OutlineSettings.z * reach, _OutlineSettings.y * reach, depth);
+                float strength = smoothstep(_OutlineSettings.z * reach, _OutlineSettings.y * reach, depth) * saturate((here.a - 0.6) * 2.5);
                 if (strength <= 0) return 1;
 
                 half3 normal = UnpackNormalOctQuadEncode(here.rg * 2 - 1);
@@ -57,7 +57,7 @@ Shader "Hidden/Valley/Outline"
                 }
 
                 // Lines inside an object are lighter, and disappear sooner.
-                crease *= 0.6 * smoothstep(_OutlineSettings.z * 0.5, _OutlineSettings.y * 0.4, depth) * (1 - here.b);
+                crease *= 0.85 * smoothstep(_OutlineSettings.z * 0.5, _OutlineSettings.y * 0.4, depth) * (1 - here.b);
                 return half4(lerp(1, _OutlineColor.rgb, max(silhouette, crease) * strength), 1);
             }
             ENDHLSL
