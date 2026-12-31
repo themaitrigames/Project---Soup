@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// A pot on the stove. Put in the cut ingredients of a recipe one by one and it starts to cook. When it is done,
-/// bowls can be filled from it until it is empty.
+/// A pot on the stove. Pour in a bucket of water, put in the cut or ground ingredients of a recipe one by one and it starts to cook. When it is done,
+/// bowls can be filled from it until it is empty. The next soup needs new water.
 /// </summary>
 public class SoupPot : MonoBehaviour, IUsable
 {
@@ -22,9 +22,10 @@ public class SoupPot : MonoBehaviour, IUsable
     SoupRecipe soup; // Set while cooking and while there is soup left.
     float cooked;
     int bowls;
+    bool hasWater;
     Material material;
     Vector3 full;
-    float level = 1f, splash = 10f; // Splash: seconds since something last went in or out.
+    float level, splash = 10f; // Splash: seconds since something last went in or out.
 
     bool Ready => soup != null && cooked >= soup.cookingSeconds;
 
@@ -48,7 +49,8 @@ public class SoupPot : MonoBehaviour, IUsable
         material.SetColor(BaseColor, Color.Lerp(water, soup != null ? soup.color : water, Mathf.SmoothStep(0f, 1f, done * 1.4f)));
 
         // A little simmering, and the level drops with every bowl.
-        level = Mathf.MoveTowards(level, Ready ? (float)bowls / soup.bowls : 1f, Time.deltaTime * 0.8f);
+        level = Mathf.MoveTowards(level, Ready ? (float)bowls / soup.bowls : hasWater ? 1f : 0f, Time.deltaTime * 0.8f);
+        surface.enabled = level > 0f;
         float simmer = soup != null && !Ready ? 0.004f * Mathf.Sin(Time.time * 13f) : 0f;
         splash += Time.deltaTime;
         simmer += 0.022f * Mathf.Exp(-3.5f * splash) * Mathf.Sin(splash * 17f);
@@ -69,24 +71,56 @@ public class SoupPot : MonoBehaviour, IUsable
         {
             if (hands.Bowl == null || hands.Bowl.Soup != null) return "Needs an empty bowl";
             possible = true;
-            return $"Fill a bowl of {soup.title} ({bowls} left)";
+            return "Fill the bowl";
         }
-        if (soup != null) return $"{soup.title} is cooking: {Mathf.CeilToInt(soup.cookingSeconds - cooked)}";
+        if (soup != null) return null;
+
+        if (!hasWater)
+        {
+            possible = hands.Bucket is WaterBucket { IsFull: true };
+            return possible ? "Pour the water in" : "Needs a bucket of water";
+        }
 
         // See if what the player holds leads to a soup.
         if (hands.Bowl != null) return "Your hands are full";
-        if (Choose(hands, out Ingredient ingredient, out SoupRecipe recipe))
+        if (Choose(hands, out Ingredient ingredient, out _))
         {
             possible = true;
-            return $"Add {Name(ingredient)} ({Count(ingredient)}/{recipe.Needed(ingredient)})";
+            return $"Add the {Name(ingredient)}";
         }
-        return "Needs " + Missing(Goal());
+        if (hands.Item != null && !hands.Item.IsReady) return hands.Item.Kind == Ingredient.Rice ? "Grind it in the mill first" : hands.Item.Kind == Ingredient.Corn ? "Cut or grind it first" : "Cut it first";
+        if (contents.Count == 0) return "Ready for ingredients";
+        return hands.Item != null ? "Needs " + Missing(Goal()) : null;
     }
+
+    /// <summary>The soup in the pot, or the first one that can still be made of what is in it. Null if nothing is in it.</summary>
+    public SoupRecipe Recipe => soup != null ? soup : contents.Count > 0 ? Goal() : null;
+
+    public bool IsCooking => soup != null && !Ready;
+
+    /// <summary>How far the soup is, from 0 to 1.</summary>
+    public float Done => soup != null ? Mathf.Clamp01(cooked / soup.cookingSeconds) : 0f;
+
+    /// <summary>How many bowls are left. 0 until the soup is ready.</summary>
+    public int Bowls => Ready ? bowls : 0;
+
+    /// <summary>How many of an ingredient are in the pot.</summary>
+    public int Has(Ingredient ingredient) => soup != null ? soup.Needed(ingredient) : Count(ingredient);
 
     public void Use(FirstPersonHands hands)
     {
-        if (Ready) hands.ReachFor(surface.transform.position + Vector3.up * 0.08f, () => Fill(hands));
+        if (!hasWater) hands.ReachFor(surface.transform.position + Vector3.up * 0.3f, () => PourWater(hands), "L");
+        else if (Ready) hands.ReachFor(surface.transform.position + Vector3.up * 0.08f, () => Fill(hands));
         else if (Choose(hands, out Ingredient ingredient, out _)) hands.ReachFor(surface.transform.position + Vector3.up * 0.3f, () => Add(hands, ingredient));
+    }
+
+    void PourWater(FirstPersonHands hands)
+    {
+        if (hasWater || hands.Bucket is not WaterBucket { IsFull: true } bucket) return;
+        bucket.SetFull(false);
+        hasWater = true;
+        splash = 0f;
+        Wobble.Squash(transform, 0.05f);
     }
 
     void Fill(FirstPersonHands hands)
@@ -96,6 +130,7 @@ public class SoupPot : MonoBehaviour, IUsable
         splash = 0f;
         if (--bowls > 0) return;
         soup = null;
+        hasWater = false;
         cooked = 0f;
     }
 
@@ -103,7 +138,7 @@ public class SoupPot : MonoBehaviour, IUsable
     {
         if (!hands.Holds(ingredient)) return;
         Vegetable item = hands.GiveItem();
-        item.Gap = 0.045f; // The slices float apart.
+        item.Pour();
         contents[ingredient] = Count(ingredient) + 1;
         StartCoroutine(FallIn(item.transform));
 

@@ -66,7 +66,7 @@ public class FirstPersonHands : MonoBehaviour
     float clock, reach, taken, takenSize, pressed = -1f;
     bool chopping, swinging, moving; // Swinging: to hit or throw.
     // Moving: the held thing goes along with the hand that reaches.
-    int coins;
+    int money;
 
     /// <summary>The bowl in the right hand, empty or with soup, if any.</summary>
     public SoupBowl Bowl { get; private set; }
@@ -100,21 +100,32 @@ public class FirstPersonHands : MonoBehaviour
 
     void Update()
     {
-        bool possible = false;
+        bool possible = false, water = false; // Water: to fill the water bucket or empty it.
+        string hint = null;
         IUsable thing = null;
         Vegetable vegetable = null;
         Villager villager = null;
         RaycastHit ground = default;
         if (!Busy) Look(out vegetable, out thing, out villager);
         Outline(vegetable, thing);
-        if (!Busy && Bucket != null) possible = villager == null && FindGround(out ground);
+        if (!Busy && Bucket != null)
+        {
+            if (Bucket is WaterBucket && villager == null && (thing is River || thing is SoupPot)) hint = thing.Hint(this, out water);
+            possible = water || villager == null && FindGround(out ground);
+        }
         else if (!Busy)
         {
-            if (vegetable != null) possible = IsEmpty && vegetable.Ripeness >= RipeEnough;
-            else if (thing != null) thing.Hint(this, out possible);
+            if (vegetable != null)
+            {
+                bool ripe = vegetable.Ripeness >= RipeEnough;
+                possible = IsEmpty && ripe;
+                hint = !ripe ? "Not ripe yet" : possible ? $"Pick the {vegetable.Kind.ToString().ToLowerInvariant()}" : "Your hands are full";
+            }
+            else if (thing != null) hint = thing.Hint(this, out possible);
         }
         bool hit = !possible && villager != null;
-        hud.ShowAim(possible || hit);
+        hud.ShowAim(possible || hit, hint, possible && (Bucket == null || water));
+        if (!Busy) hud.ShowPot(thing as SoupPot);
         if (!Busy && !IsEmpty && toss.WasPressedThisFrame())
         {
             Swing(transform.position + transform.forward, Throw);
@@ -127,6 +138,7 @@ public class FirstPersonHands : MonoBehaviour
         if (!(possible || hit) || !(press || Time.time - pressed < 0.3f)) return;
         pressed = -1f;
         if (hit) Swing(transform.position + transform.forward * 1.1f, () => Hit(villager));
+        else if (water) thing.Use(this);
         else if (Bucket != null) PutBucket(ground);
         else if (vegetable != null) ReachFor(vegetable.transform.position, () => Pick(vegetable));
         else thing.Use(this);
@@ -137,7 +149,7 @@ public class FirstPersonHands : MonoBehaviour
     {
         if (vegetable != null) vegetable.MakeShape();
         else if (thing is Bucket bucket && IsEmpty) vegetable = bucket.Aimed(this); // The one that would be taken.
-        OutlineFeature.Hovered = vegetable != null ? vegetable.transform : thing is Component item and not Worktop and not WindowShelf and not Customer ? item.transform : null;
+        OutlineFeature.Hovered = vegetable != null ? vegetable.transform : thing is Component item and not Worktop and not WindowShelf and not River and not Customer ? item.transform : null;
     }
 
     void OnDisable() => OutlineFeature.Hovered = null;
@@ -282,8 +294,8 @@ public class FirstPersonHands : MonoBehaviour
         Knife = null;
     }
 
-    /// <summary>Whether the right hand has this, cut and ready to cook.</summary>
-    public bool Holds(Ingredient kind) => Item != null && Item.IsCut && Item.Kind == kind;
+    /// <summary>Whether the right hand has this, cut or ground and ready to cook.</summary>
+    public bool Holds(Ingredient kind) => Item != null && Item.IsReady && Item.Kind == kind;
 
     /// <summary>Hands over what is in the right hand.</summary>
     public Vegetable GiveItem()
@@ -349,7 +361,11 @@ public class FirstPersonHands : MonoBehaviour
         player.Nudge(nudge);
     }
 
-    public void Earn(int price, int tip) => coins += price + tip;
+    public void Earn(int price, int tip)
+    {
+        money += price + tip;
+        hud.ShowMoney(money, price + tip);
+    }
 
     // ---------------------------------------------------------------- Posing
 

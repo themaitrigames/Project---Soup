@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da9311609a2ca8048aa719607868479e, type: 3}
   m_Name: VillageSpecial
   m_EditorClassIdentifier: Assembly-CSharp::SoupRecipe
-  title: village special
+  title: The Frontier Five
   ingredients:
   - ingredient: 0
     count: 1

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da9311609a2ca8048aa719607868479e, type: 3}
   m_Name: RiceCongee
   m_EditorClassIdentifier: Assembly-CSharp::SoupRecipe
-  title: rice congee
+  title: Miller's Congee
   ingredients:
   - ingredient: 4
     count: 3

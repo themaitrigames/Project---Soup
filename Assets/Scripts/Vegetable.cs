@@ -5,6 +5,7 @@ using UnityEngine;
 /// <summary>
 /// A vegetable on a Plant. While it hangs there this is only a collider, and the plant draws it.
 /// Picking turns it into an object of its own. On a table it can be cut with the knife, one slice at a time.
+/// The mill grinds rice and corn to powder instead.
 /// </summary>
 public class Vegetable : MonoBehaviour, IUsable, IThrowable
 {
@@ -43,8 +44,16 @@ public class Vegetable : MonoBehaviour, IUsable, IThrowable
     /// <summary>The scale it has when it is not in the bucket.</summary>
     public Vector3 Size { get; private set; }
 
-    /// <summary>Whether it is cut into all its slices, ready for the pot.</summary>
+    /// <summary>Whether it is cut into all its slices.</summary>
     public bool IsCut => pieces.Count > Cuts;
+
+    /// <summary>Whether it is powder in a small sack.</summary>
+    public bool IsGround { get; private set; }
+
+    public bool CanGrind => Kind is Ingredient.Rice or Ingredient.Corn && IsWhole && !IsGround;
+
+    /// <summary>Whether it can go into the pot. Rice has to be ground, corn can be ground or cut.</summary>
+    public bool IsReady => IsGround || IsCut && Kind != Ingredient.Rice;
 
     /// <summary>The room between the slices.</summary>
     public float Gap { get; set; } = 0.018f;
@@ -84,6 +93,27 @@ public class Vegetable : MonoBehaviour, IUsable, IThrowable
         gameObject.layer = plant.gameObject.layer;
         GetComponent<Collider>().excludeLayers = 0;
         plant = null;
+    }
+
+    /// <summary>Makes it powder in a small sack. The first part of the mesh is the powder.</summary>
+    public void Grind(Mesh sack, Material powder, Material cloth)
+    {
+        IsGround = true;
+        Destroy(meshes[0]);
+        meshes[0] = Instantiate(sack);
+        GetComponent<MeshFilter>().sharedMesh = meshes[0];
+        GetComponent<MeshRenderer>().sharedMaterials = new[] { powder, cloth };
+        length = 0f;
+        radius = sack.bounds.extents.x;
+        transform.localScale = Size = Vector3.one;
+    }
+
+    /// <summary>Into the pot: the slices float apart, and powder leaves its sack.</summary>
+    public void Pour()
+    {
+        Gap = 0.045f;
+        var look = GetComponent<MeshRenderer>();
+        if (IsGround) look.sharedMaterials = new[] { look.sharedMaterials[0] };
     }
 
     void OnDestroy()
@@ -146,8 +176,8 @@ public class Vegetable : MonoBehaviour, IUsable, IThrowable
 
     public string Hint(FirstPersonHands hands, out bool possible)
     {
-        possible = IsCut ? hands.IsEmpty : hands.Knife != null || IsWhole && hands.IsEmpty;
-        return possible ? IsCut ? "Take the slices" : IsWhole && hands.IsEmpty ? $"Take the {Kind.ToString().ToLowerInvariant()}" : "Cut" : null;
+        possible = IsCut || IsGround ? hands.IsEmpty : hands.Knife != null && Kind != Ingredient.Rice || IsWhole && hands.IsEmpty;
+        return possible ? IsGround ? "Take the powder" : IsCut ? "Take the slices" : IsWhole && hands.IsEmpty ? $"Take the {Kind.ToString().ToLowerInvariant()}" : "Cut" : null;
     }
 
     public void Use(FirstPersonHands hands)

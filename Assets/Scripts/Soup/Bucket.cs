@@ -24,7 +24,7 @@ public class Bucket : MonoBehaviour, IUsable, IThrowable
         homeTurn = transform.rotation;
     }
 
-    public string Hint(FirstPersonHands hands, out bool possible)
+    public virtual string Hint(FirstPersonHands hands, out bool possible)
     {
         possible = hands.IsEmpty;
         if (possible) return Aimed(hands) != null ? "Take one" : "Pick up the bucket";
@@ -33,7 +33,7 @@ public class Bucket : MonoBehaviour, IUsable, IThrowable
         return possible ? "Put it in the bucket" : "The bucket is full";
     }
 
-    public void Use(FirstPersonHands hands)
+    public virtual void Use(FirstPersonHands hands)
     {
         if (hands.Item != null) hands.ReachFor(transform.position + transform.up * 0.26f, () => Add(hands.GiveItem()));
         else if (Aimed(hands) is Vegetable vegetable) hands.ReachFor(vegetable.transform.position, () => Remove(hands, vegetable));
@@ -84,7 +84,7 @@ public class Bucket : MonoBehaviour, IUsable, IThrowable
 
     public void PutDown(Vector3 position, Quaternion rotation) => StartCoroutine(Lower(position, rotation));
 
-    public void Loosen()
+    public virtual void Loosen()
     {
         StopAllCoroutines();
         body.enabled = true;

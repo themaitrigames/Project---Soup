@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da9311609a2ca8048aa719607868479e, type: 3}
   m_Name: CabbageTomatoSoup
   m_EditorClassIdentifier: Assembly-CSharp::SoupRecipe
-  title: cabbage and tomato soup
+  title: Garden Gate
   ingredients:
   - ingredient: 2
     count: 2
