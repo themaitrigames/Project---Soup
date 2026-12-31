@@ -31,24 +31,24 @@ Mesh:
       m_Extent: {x: 1.5499998, y: 0.23872007, z: 0.67771596}
   - serializedVersion: 2
     firstByte: 576
-    indexCount: 216
+    indexCount: 252
     topology: 0
     baseVertex: 0
-    firstVertex: 72
-    vertexCount: 240
+    firstVertex: 48
+    vertexCount: 264
     localAABB:
       m_Center: {x: -0.00000011920929, y: 0.27000004, z: 0.48728406}
       m_Extent: {x: 0.96500003, y: 0.16999997, z: 0.024999976}
   - serializedVersion: 2
-    firstByte: 1008
-    indexCount: 72
+    firstByte: 1080
+    indexCount: 36
     topology: 0
     baseVertex: 0
-    firstVertex: 48
-    vertexCount: 192
+    firstVertex: 216
+    vertexCount: 24
     localAABB:
-      m_Center: {x: -0.000000059604645, y: 0.26000005, z: 0.47728407}
-      m_Extent: {x: 0.91, y: 0.13, z: 0.00999999}
+      m_Center: {x: 0.7, y: 0.26000005, z: 0.47728407}
+      m_Extent: {x: 0.20999998, y: 0.13, z: 0.00999999}
   m_Shapes:
     vertices: []
     shapes: []

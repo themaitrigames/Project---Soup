@@ -12,15 +12,19 @@ public class Knife : MonoBehaviour, IUsable, IThrowable
 
     Vector3 home;
     Quaternion homeTurn;
-    Collider body;
+    BoxCollider body;
 
     public Material CutFace => cutFace;
 
     public Vector3 Home => home;
 
+    /// <summary>Whether nothing lies in its own place. A little smaller than it is, so the board and what lies next to it are not in the way.</summary>
+    public bool IsHomeFree => !Physics.CheckBox(home + homeTurn * Vector3.Scale(body.center, transform.lossyScale), Vector3.Scale(body.size, transform.lossyScale) * 0.5f - new Vector3(0.015f, 0.03f, 0.015f),
+        homeTurn, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+
     void Awake()
     {
-        body = GetComponent<Collider>();
+        body = GetComponent<BoxCollider>();
         home = transform.position;
         homeTurn = transform.rotation;
     }

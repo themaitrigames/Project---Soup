@@ -20,7 +20,7 @@ public class Worktop : MonoBehaviour, IUsable
         else hands.ReachFor(point + Vector3.up * 0.1f, () => hands.GiveItem().PutDown(point, hands.transform.right));
     }
 
-    // Only on top, and a vegetable not where something else is.
+    // Only on top, and not where something else is.
     bool FindRoom(FirstPersonHands hands, out Vector3 point)
     {
         Transform view = hands.transform;
@@ -28,6 +28,6 @@ public class Worktop : MonoBehaviour, IUsable
         if (!body.Raycast(new Ray(view.position, view.forward), out RaycastHit hit, FirstPersonHands.Reach)) return false;
         point = hit.point;
         if (hit.normal.y < 0.9f || point.y < body.bounds.max.y - 0.02f) return false;
-        return hands.Knife != null || !Physics.CheckSphere(point + Vector3.up * (hands.Item.Room + 0.01f), hands.Item.Room);
+        return hands.Knife != null ? hands.Knife.IsHomeFree : Placing.IsFree(point, Quaternion.identity, hands.Item.Room, 0.2f, 0.01f);
     }
 }

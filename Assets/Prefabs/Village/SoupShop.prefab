@@ -448,7 +448,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2408400854986626816
 Transform:
   m_ObjectHideFlags: 0
@@ -2859,7 +2859,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7243225642696840909
 Transform:
   m_ObjectHideFlags: 0
@@ -6746,7 +6746,6 @@ GameObject:
   - component: {fileID: 5581024753146574252}
   - component: {fileID: 1338548428641288374}
   - component: {fileID: 6967410560130004114}
-  - component: {fileID: 6455104020613893779}
   m_Layer: 0
   m_Name: Pot Left
   m_TagString: Untagged
@@ -6762,8 +6761,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8306884660764572122}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.3, y: 0.95, z: -1.85}
+  m_LocalRotation: {x: 0.052264232, y: -0.0027390525, z: 0.052264232, w: 0.9972609}
+  m_LocalPosition: {x: -3.3, y: 1.0027541, z: -1.85}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6778,7 +6777,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8306884660764572122}
-  m_Mesh: {fileID: 4300000, guid: 6318c41c19deea0419a2c6692e0c10a8, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 12c15c7dd8891a1489aca4bf522dde82, type: 2}
 --- !u!23 &1338548428641288374
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6804,7 +6803,6 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c5d46e1b7871e1f45b695d69b501b887, type: 2}
   - {fileID: 2100000, guid: 023aa1badfc50fd4d875810cf4fe2c45, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -6850,30 +6848,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 6318c41c19deea0419a2c6692e0c10a8, type: 2}
---- !u!114 &6455104020613893779
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8306884660764572122}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 869dd657e631b8c4a9e8c00d67803664, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SoupPot
-  recipes:
-  - {fileID: 11400000, guid: 4b087988138038848b03e3bc330a3ea6, type: 2}
-  - {fileID: 11400000, guid: b9405595bcbe62c48a41e84443981130, type: 2}
-  - {fileID: 11400000, guid: 6176d99fe97ae9240af2b1fabf33491b, type: 2}
-  - {fileID: 11400000, guid: 1e0ffa9621f78954099e151cae063382, type: 2}
-  - {fileID: 11400000, guid: f77e5d217a087ee4fa3de04564b4dfae, type: 2}
-  - {fileID: 11400000, guid: f97b66a418d51514781e48f54aa0f713, type: 2}
-  surface: {fileID: 1693732437132144878}
-  steam: {fileID: 6783297147320252070}
-  water: {r: 0.62, g: 0.82, b: 0.86, a: 1}
-  depth: 0.2
+  m_Mesh: {fileID: 4300000, guid: 12c15c7dd8891a1489aca4bf522dde82, type: 2}
 --- !u!1 &8326520320815338980
 GameObject:
   m_ObjectHideFlags: 0

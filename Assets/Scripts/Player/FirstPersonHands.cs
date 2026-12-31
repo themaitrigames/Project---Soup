@@ -164,14 +164,14 @@ public class FirstPersonHands : MonoBehaviour
         if (Physics.SphereCast(ray, 0.07f, out hit, Reach, layers)) IsPickable(hit, out vegetable);
     }
 
-    // Somewhere flat to put the bucket down, not right under the player's feet.
+    // Somewhere flat to put the bucket down, not right under the player's feet and not where something else is.
     bool FindGround(out RaycastHit hit)
     {
         int layers = Physics.AllLayers & ~(1 << player.gameObject.layer);
         if (!Physics.Raycast(transform.position, transform.forward, out hit, Reach, layers, QueryTriggerInteraction.Ignore)) return false;
         Vector3 away = hit.point - player.transform.position;
         away.y = 0f;
-        return hit.normal.y > 0.7f && away.magnitude > 0.55f && hit.collider.GetComponentInParent<IUsable>() is null or Worktop;
+        return hit.normal.y > 0.7f && away.magnitude > 0.55f && hit.collider.GetComponentInParent<IUsable>() is null or Worktop && Placing.IsFree(hit.point, BucketTurn(hit), Bucket.Top, 0.3f, 0.05f);
     }
 
     static bool IsPickable(RaycastHit hit, out Vegetable vegetable)
@@ -292,9 +292,11 @@ public class FirstPersonHands : MonoBehaviour
         player.Nudge(12f);
     }
 
+    Quaternion BucketTurn(RaycastHit ground) => Quaternion.FromToRotation(Vector3.up, ground.normal) * Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+
     void PutBucket(RaycastHit ground)
     {
-        Quaternion turn = Quaternion.FromToRotation(Vector3.up, ground.normal) * Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+        Quaternion turn = BucketTurn(ground);
         ReachFor(ground.point + Vector3.up * 0.2f, () =>
         {
             Bucket.PutDown(ground.point, turn);
