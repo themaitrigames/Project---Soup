@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Sends random villagers to the soup shop, one for every free stool at most, and lets others roam the village.</summary>
+/// <summary>Sends random villagers to the soup shop, one for every free spot at the serving window at most, and lets others roam the village.</summary>
 public class CustomerSpawner : MonoBehaviour
 {
     [Serializable]
@@ -15,7 +15,7 @@ public class CustomerSpawner : MonoBehaviour
     [SerializeField] GameObject bubble;
     [Tooltip("Seconds between two customers setting off.")]
     [SerializeField] Vector2 interval = new Vector2(5f, 14f);
-    [Tooltip("Seconds a customer waits at the counter.")]
+    [Tooltip("Seconds a customer waits at the serving window.")]
     [SerializeField] Vector2 patience = new Vector2(60f, 100f);
 
     [Tooltip("Villagers who only stroll around.")]
@@ -23,23 +23,23 @@ public class CustomerSpawner : MonoBehaviour
 
     [Header("Set by the village generator")]
     [SerializeField] Route[] routes;
-    [SerializeField] Transform[] seats;
+    [SerializeField] Transform[] spots;
 
     readonly List<Transform> free = new List<Transform>();
     System.Random random;
     Transform player;
     float wait;
 
-    public void SetPlaces(Route[] newRoutes, Transform[] newSeats)
+    public void SetPlaces(Route[] newRoutes, Transform[] newSpots)
     {
         routes = newRoutes;
-        seats = newSeats;
+        spots = newSpots;
     }
 
     void Start()
     {
         random = new System.Random();
-        free.AddRange(seats);
+        free.AddRange(spots);
         var walker = FindAnyObjectByType<FirstPersonPlayer>();
         if (walker != null) player = walker.transform;
         for (int i = 0; i < roamers; i++)
@@ -55,11 +55,11 @@ public class CustomerSpawner : MonoBehaviour
         if (wait > 0f || free.Count == 0) return;
         wait = Roll(interval);
 
-        Transform seat = free[random.Next(free.Count)];
-        free.Remove(seat);
+        Transform spot = free[random.Next(free.Count)];
+        free.Remove(spot);
         var customer = Create<Customer>("Customer");
-        customer.Begin(library.CreateVillager(random, customer.transform), routes[random.Next(routes.Length)].points, seat, bubble, player, Roll(patience), random);
-        customer.left += c => free.Add(c.Seat);
+        customer.Begin(library.CreateVillager(random, customer.transform), routes[random.Next(routes.Length)].points, spot, bubble, player, Roll(patience), random);
+        customer.left += c => free.Add(c.Spot);
     }
 
     T Create<T>(string title) where T : Villager

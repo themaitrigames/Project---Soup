@@ -9,7 +9,7 @@ public class SoupBowl : MonoBehaviour, IUsable, IThrowable
     [SerializeField] Transform cap;
 
     Material material;
-    BoxCollider body; // Only once it has been thrown.
+    BoxCollider body; // Only once it has been thrown or put down.
 
     /// <summary>The soup in it, or null when it is empty.</summary>
     public SoupRecipe Soup { get; private set; }
@@ -68,7 +68,7 @@ public class SoupBowl : MonoBehaviour, IUsable, IThrowable
         whenClosed();
     }
 
-    // ---------------------------------------------------------------- After a throw
+    // ---------------------------------------------------------------- On the window shelf, or after a throw
 
     public string Hint(FirstPersonHands hands, out bool possible)
     {
@@ -78,6 +78,7 @@ public class SoupBowl : MonoBehaviour, IUsable, IThrowable
 
     public void Use(FirstPersonHands hands) => hands.ReachFor(transform.position, () =>
     {
+        if (!body.enabled) return; // A customer was faster.
         body.enabled = false;
         hands.TakeBowl(this);
     });
@@ -91,6 +92,12 @@ public class SoupBowl : MonoBehaviour, IUsable, IThrowable
             body.size = new Vector3(0.19f, 0.1f, 0.19f);
         }
         body.enabled = true;
+    }
+
+    /// <summary>A customer takes it.</summary>
+    public void Hold()
+    {
+        if (body != null) body.enabled = false;
     }
 
     public void Land() { }

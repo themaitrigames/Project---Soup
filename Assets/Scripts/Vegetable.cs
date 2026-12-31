@@ -8,7 +8,7 @@ using UnityEngine;
 /// </summary>
 public class Vegetable : MonoBehaviour, IUsable, IThrowable
 {
-    const float Around = 0.1f; // How big it is to aim at.
+    const float Around = 0.1f; // How big it is to aim at, at most.
     const float Spread = 0.03f; // How much longer it gets on each side when the slices lie apart.
     const int Cuts = 3, Solid = 1, Inside = 2;
 
@@ -35,7 +35,10 @@ public class Vegetable : MonoBehaviour, IUsable, IThrowable
     public float Length => length * Size.x;
 
     /// <summary>How much room it needs on a table, also when it is cut.</summary>
-    public float Room => Mathf.Max(Around, Mathf.Max(Radius, Length) + Spread);
+    public float Room => Mathf.Max(Radius, Length) + Spread;
+
+    // Not so big that it covers the one next to it.
+    float AimRadius => Mathf.Min(Around, Room);
 
     /// <summary>The scale it has when it is not in the bucket.</summary>
     public Vector3 Size { get; private set; }
@@ -113,7 +116,7 @@ public class Vegetable : MonoBehaviour, IUsable, IThrowable
         transform.localScale = Size;
         Wobble.Squash(transform, 0.22f);
         var body = GetComponent<SphereCollider>(); // Bigger than it is, so it is easy to aim at.
-        body.radius = Around / Size.x;
+        body.radius = AimRadius / Size.x;
         body.enabled = true;
     }
 
@@ -132,7 +135,7 @@ public class Vegetable : MonoBehaviour, IUsable, IThrowable
     {
         if (length == 0f)
         {
-            GetComponent<SphereCollider>().radius = Around / Size.x;
+            GetComponent<SphereCollider>().radius = AimRadius / Size.x;
             return;
         }
         Vector3 side = Vector3.ProjectOnPlane(transform.forward, Vector3.up);

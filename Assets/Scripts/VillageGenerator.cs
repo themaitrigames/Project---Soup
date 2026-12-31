@@ -976,7 +976,7 @@ public class VillageGenerator : MonoBehaviour
         var south = new List<Vector2>();
         AlongRoad(south, FarmSouth + 6f, front.z);
         Save(south);
-        customers.SetPlaces(routes.ToArray(), Array.FindAll(item.GetComponentsInChildren<Transform>(), t => t.name.StartsWith("Seat ")));
+        customers.SetPlaces(routes.ToArray(), Array.FindAll(item.GetComponentsInChildren<Transform>(), t => t.name.StartsWith("Window Spot ")));
         EditorUtility.SetDirty(customers);
 
         void AlongRoad(List<Vector2> points, float from, float to)

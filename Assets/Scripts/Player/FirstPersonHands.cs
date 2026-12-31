@@ -137,7 +137,7 @@ public class FirstPersonHands : MonoBehaviour
     {
         if (vegetable != null) vegetable.MakeShape();
         else if (thing is Bucket bucket && IsEmpty) vegetable = bucket.Aimed(this); // The one that would be taken.
-        OutlineFeature.Hovered = vegetable != null ? vegetable.transform : thing is Component item and not Worktop and not Customer ? item.transform : null;
+        OutlineFeature.Hovered = vegetable != null ? vegetable.transform : thing is Component item and not Worktop and not WindowShelf and not Customer ? item.transform : null;
     }
 
     void OnDisable() => OutlineFeature.Hovered = null;
@@ -157,6 +157,16 @@ public class FirstPersonHands : MonoBehaviour
         {
             if (IsPickable(hit, out vegetable)) return;
             thing = hit.collider.GetComponentInParent<IUsable>();
+            // Something that lies there does not keep the player from putting another one next to it.
+            // A ray that starts inside of a collider does not hit it, so this one goes on to what is behind.
+            RaycastHit behind = hit;
+            for (int i = 0; i < 8 && Item != null && (thing is Vegetable || thing is Knife); i++)
+            {
+                if (!Physics.Raycast(behind.point + ray.direction * 0.002f, ray.direction, out behind, Reach, layers, QueryTriggerInteraction.Ignore)) break;
+                thing = behind.collider.GetComponentInParent<IUsable>();
+            }
+            if (Bowl != null && thing is SoupBowl && Physics.Raycast(hit.collider.bounds.center, Vector3.down, out behind, 0.3f, layers, QueryTriggerInteraction.Ignore))
+                thing = behind.collider.GetComponentInParent<IUsable>();
             if (hit.distance < HitReach) villager = hit.collider.GetComponentInParent<Villager>();
             if (thing != null || villager != null) return;
         }

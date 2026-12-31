@@ -1,35 +1,37 @@
 using UnityEngine;
 
 /// <summary>
-/// A villager who walks to the soup shop, sits down on a stool and waits for soup. When they get it, packed
+/// A villager who walks to the soup shop, stands at the serving window and waits for soup. When they get it, packed
 /// with a cap, they pay and carry it home. When it takes too long they go home hungry, and when they are knocked over too.
 /// </summary>
 public class Customer : Villager, IUsable
 {
-    enum State { Coming, SittingDown, Waiting, StandingUp, Leaving }
+    enum State { Coming, Waiting, Taking, Leaving }
 
-    const float SitTime = 0.7f, TakeTime = 0.4f;
+    const float TakeTime = 0.4f, StayTime = 0.7f; // They hold the bowl for a moment before they go.
     const int QuickTip = 3; // For soup served in the first third of the wait.
 
     Transform bubble;
     Vector3[] route;
-    Transform seat;
+    Transform spot;
     State state;
     int next;
     float patience, timer, lane, pop;
-    Vector3 standing, takenFrom, bubbleSize;
+    Vector3 takenFrom, bubbleSize;
     SoupBowl bowl;
 
-    public Transform Seat => seat;
+    public Transform Spot => spot;
 
-    /// <summary>Called when the villager does not need the stool any more.</summary>
+    public bool IsWaiting => state == State.Waiting;
+
+    /// <summary>Called when the villager does not need the spot at the window any more.</summary>
     public System.Action<Customer> left;
 
-    public void Begin(CharacterRig body, Vector3[] path, Transform stool, GameObject bubblePrefab, Transform lookAt, float waitTime, System.Random random)
+    public void Begin(CharacterRig body, Vector3[] path, Transform place, GameObject bubblePrefab, Transform lookAt, float waitTime, System.Random random)
     {
         Setup(body, lookAt, random);
         route = path;
-        seat = stool;
+        spot = place;
         patience = waitTime;
         lane = Mathf.Lerp(-0.6f, 0.6f, (float)random.NextDouble());
         bubble = Instantiate(bubblePrefab, transform).transform;
@@ -47,27 +49,21 @@ public class Customer : Villager, IUsable
         switch (state)
         {
             case State.Coming:
-                if (next < route.Length ? WalkTo(Offset(next)) : WalkTo(InFrontOfSeat(), true)) next++;
-                if (next > route.Length) Enter(State.SittingDown);
-                break;
-            case State.SittingDown:
-                Sit(timer / SitTime);
-                if (timer > SitTime) Enter(State.Waiting);
+                if (next < route.Length ? WalkTo(Offset(next)) : WalkTo(spot.position, true)) next++;
+                if (next > route.Length) Enter(State.Waiting);
                 break;
             case State.Waiting:
-                Sit(1f);
-                if (timer > patience) Enter(State.StandingUp);
+                Stand();
+                if (timer > patience) Leave();
                 break;
-            case State.StandingUp:
-                Sit(1f - timer / SitTime);
-                if (timer < SitTime) break;
-                next = route.Length - 1;
-                Enter(State.Leaving);
+            case State.Taking:
+                Stand();
+                if (timer > StayTime) Leave();
                 break;
             case State.Leaving:
                 if (WalkTo(Offset(next))) next--;
                 if (next >= 0) break;
-                GiveUpSeat();
+                GiveUpSpot();
                 Destroy(gameObject);
                 return;
         }
@@ -77,7 +73,7 @@ public class Customer : Villager, IUsable
         Face();
     }
 
-    void GiveUpSeat()
+    void GiveUpSpot()
     {
         left?.Invoke(this);
         left = null;
@@ -86,7 +82,7 @@ public class Customer : Villager, IUsable
     // Drops the soup.
     protected override void Fallen()
     {
-        GiveUpSeat();
+        GiveUpSpot();
         if (state != State.Leaving) next = state == State.Coming ? Mathf.Max(next - 1, 0) : route.Length - 1;
         Enter(State.Leaving);
         pop = 0f;
@@ -107,23 +103,28 @@ public class Customer : Villager, IUsable
         return possible ? $"Serve {hands.Bowl.Soup.title}" : "Wants a packed bowl of soup";
     }
 
-    public void Use(FirstPersonHands hands) => hands.ReachFor(seat.TransformPoint(BowlPlace), () =>
+    public void Use(FirstPersonHands hands) => hands.ReachFor(spot.TransformPoint(BowlPlace), () =>
     {
-        if (state != State.Waiting || hands.Bowl == null) return;
-        bowl = hands.GiveBowl();
-        bowl.transform.SetParent(transform, true);
-        takenFrom = bowl.transform.position;
-        hands.Earn(bowl.Soup.price, timer < patience / 3f ? QuickTip : 0);
-        Enter(State.StandingUp);
+        if (state == State.Waiting && hands.Bowl != null) Take(hands.GiveBowl(), hands);
     });
 
-    static readonly Vector3 BowlPlace = new Vector3(0f, 0.51f, 0.66f); // On the counter in front of the stool.
+    /// <summary>Takes a packed bowl, from the player's hands or from the shelf, and pays the player.</summary>
+    public void Take(SoupBowl packed, FirstPersonHands seller)
+    {
+        bowl = packed;
+        bowl.Hold();
+        bowl.transform.SetParent(transform, true);
+        takenFrom = bowl.transform.position;
+        seller.Earn(bowl.Soup.price, timer < patience / 3f ? QuickTip : 0);
+        Enter(State.Taking);
+    }
+
+    static readonly Vector3 BowlPlace = new Vector3(0f, 1.05f, 0.45f); // Over the shelf of the serving window.
 
     void Enter(State newState)
     {
         state = newState;
         timer = 0f;
-        if (newState == State.SittingDown) standing = transform.position;
     }
 
     // Everyone keeps to a line of their own on the path.
@@ -133,15 +134,17 @@ public class Customer : Villager, IUsable
         return route[i] + Vector3.Cross(Vector3.up, along).normalized * (i == 0 ? 0f : lane);
     }
 
-    Vector3 InFrontOfSeat() => seat.position - seat.forward * 0.42f;
-
-    void Sit(float amount)
+    // Faces the window.
+    void Stand()
     {
-        sitting = Mathf.SmoothStep(0f, 1f, amount);
         Stop();
-        turn = seat.eulerAngles.y;
-        Vector3 onSeat = seat.position + Vector3.up * (0.1f - rig.HipHeight) - seat.forward * 0.04f;
-        transform.position = Vector3.Lerp(standing, onSeat, sitting);
+        turn = spot.eulerAngles.y;
+    }
+
+    void Leave()
+    {
+        next = route.Length - 1;
+        Enter(State.Leaving);
     }
 
     protected override void LateUpdate()
