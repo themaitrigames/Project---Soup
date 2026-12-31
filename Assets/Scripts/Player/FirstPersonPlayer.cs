@@ -16,6 +16,7 @@ public class FirstPersonPlayer : MonoBehaviour
     InputAction move, look, sprint, jump;
     Vector3 velocity;
     float pitch, eyeHeight;
+    Spring nudge;
 
     /// <summary>Metres walked so far, for swaying the hands and the view.</summary>
     public float Distance { get; private set; }
@@ -25,6 +26,9 @@ public class FirstPersonPlayer : MonoBehaviour
 
     /// <summary>How fast the view is turning, in degrees per second.</summary>
     public Vector2 TurnSpeed { get; private set; }
+
+    /// <summary>Gives the view a small push, in degrees per second. It springs back.</summary>
+    public void Nudge(float down, float roll = 0f) => nudge.velocity += new Vector3(down, 0f, roll);
 
     void Awake()
     {
@@ -91,7 +95,8 @@ public class FirstPersonPlayer : MonoBehaviour
 
         float bob = Mathf.Sin(Distance * 4.2f) * 0.018f * Mathf.Min(Pace, 1.5f);
         view.localPosition = new Vector3(0f, eyeHeight + bob, 0f);
-        view.localRotation = Quaternion.Euler(pitch, 0f, 0f);
+        nudge.Follow(Vector3.zero, 260f, 18f, Time.deltaTime);
+        view.localRotation = Quaternion.Euler(pitch, 0f, 0f) * Quaternion.Euler(nudge.value);
     }
 
     // Slides along the shore instead of walking into the river or a lake. Bridges are fine.

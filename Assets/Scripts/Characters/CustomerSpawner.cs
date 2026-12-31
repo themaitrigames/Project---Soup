@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Sends random villagers to the soup shop, one for every free stool at most.</summary>
+/// <summary>Sends random villagers to the soup shop, one for every free stool at most, and lets others roam the village.</summary>
 public class CustomerSpawner : MonoBehaviour
 {
     [Serializable]
@@ -17,6 +17,9 @@ public class CustomerSpawner : MonoBehaviour
     [SerializeField] Vector2 interval = new Vector2(5f, 14f);
     [Tooltip("Seconds a customer waits at the counter.")]
     [SerializeField] Vector2 patience = new Vector2(60f, 100f);
+
+    [Tooltip("Villagers who only stroll around.")]
+    [SerializeField] int roamers = 14;
 
     [Header("Set by the village generator")]
     [SerializeField] Route[] routes;
@@ -39,6 +42,11 @@ public class CustomerSpawner : MonoBehaviour
         free.AddRange(seats);
         var walker = FindAnyObjectByType<FirstPersonPlayer>();
         if (walker != null) player = walker.transform;
+        for (int i = 0; i < roamers; i++)
+        {
+            var roamer = Create<Roamer>("Roamer");
+            roamer.Begin(library.CreateVillager(random, roamer.transform), routes, player, random);
+        }
     }
 
     void Update()
@@ -49,15 +57,21 @@ public class CustomerSpawner : MonoBehaviour
 
         Transform seat = free[random.Next(free.Count)];
         free.Remove(seat);
-        var customer = new GameObject("Customer").AddComponent<Customer>();
-        customer.transform.SetParent(transform, false);
-        customer.gameObject.layer = 2; // Ignore Raycast, so nobody walks on somebody else's head.
-        var body = customer.gameObject.AddComponent<CapsuleCollider>();
+        var customer = Create<Customer>("Customer");
+        customer.Begin(library.CreateVillager(random, customer.transform), routes[random.Next(routes.Length)].points, seat, bubble, player, Roll(patience), random);
+        customer.left += c => free.Add(c.Seat);
+    }
+
+    T Create<T>(string title) where T : Villager
+    {
+        var villager = new GameObject(title).AddComponent<T>();
+        villager.transform.SetParent(transform, false);
+        villager.gameObject.layer = 2; // Ignore Raycast, so nobody walks on somebody else's head.
+        var body = villager.gameObject.AddComponent<CapsuleCollider>();
         body.radius = 0.25f;
         body.height = 1.7f;
         body.center = Vector3.up * 0.86f;
-        customer.Begin(library.CreateVillager(random, customer.transform), routes[random.Next(routes.Length)].points, seat, bubble, player, Roll(patience), random);
-        customer.left += c => free.Add(c.Seat);
+        return villager;
     }
 
     float Roll(Vector2 range) => Mathf.Lerp(range.x, range.y, (float)random.NextDouble());

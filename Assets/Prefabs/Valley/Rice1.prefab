@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1367116278537339062}
   - component: {fileID: 221680444367678303}
   - component: {fileID: 6470101706020375111}
+  - component: {fileID: 8785285521331193307}
   m_Layer: 0
   m_Name: Rice1
   m_TagString: Untagged
@@ -116,6 +117,22 @@ LODGroup:
     - renderer: {fileID: 2592272423118397795}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!114 &8785285521331193307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2903996926602123888}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12f3472688149b84eac0fc1f3f308e4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CropPlant
+  kind: 4
+  inside: {fileID: 0}
+  outside: {fileID: 2100000, guid: 6b477d52a07f3694eb3b6c45d3ca54cd, type: 2}
+  mostLength: 0.14
 --- !u!1 &2917162237292438682
 GameObject:
   m_ObjectHideFlags: 0

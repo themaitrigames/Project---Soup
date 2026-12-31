@@ -11,9 +11,9 @@ public class CharacterRig : MonoBehaviour
     public Transform[] bones;
 
     readonly Dictionary<string, int> indices = new Dictionary<string, int>();
-    Quaternion[] rest;
+    Quaternion[] rest, restTurns; // Turns are from the parent.
     Vector3[] restPositions;
-    Transform[][] fingers;
+    readonly int[] fingers = new int[30]; // Left hand first, three joints for every finger.
 
     /// <summary>Height of the hips above the ground in the T-pose.</summary>
     public float HipHeight => RestPosition("Hips").y;
@@ -21,14 +21,17 @@ public class CharacterRig : MonoBehaviour
     void Awake()
     {
         rest = new Quaternion[bones.Length];
+        restTurns = new Quaternion[bones.Length];
         restPositions = new Vector3[bones.Length];
         Quaternion toLocal = Quaternion.Inverse(transform.rotation);
         for (int i = 0; i < bones.Length; i++)
         {
             indices[bones[i].name] = i;
             rest[i] = toLocal * bones[i].rotation;
+            restTurns[i] = bones[i].localRotation;
             restPositions[i] = transform.InverseTransformPoint(bones[i].position);
         }
+        for (int i = 0; i < fingers.Length; i++) fingers[i] = indices[Grip.Bone(i < 15 ? "L" : "R", i % 15 / 3, i % 3 + 1)];
     }
 
     public Transform Bone(string bone) => bones[indices[bone]];
@@ -43,25 +46,53 @@ public class CharacterRig : MonoBehaviour
         bones[i].rotation = transform.rotation * turn * rest[i];
     }
 
+    /// <summary>How far a bone is turned from its T-pose now, in the world.</summary>
+    public Quaternion TurnOf(string bone)
+    {
+        int i = indices[bone];
+        return bones[i].rotation * Quaternion.Inverse(rest[i]);
+    }
+
+    /// <summary>Back to the T-pose. The hips stay where they are.</summary>
+    public void ToRest()
+    {
+        for (int i = 0; i < bones.Length; i++) bones[i].localRotation = restTurns[i];
+    }
+
     /// <summary>Bends the fingers of a hand that has been turned by "hand". 0 is flat, 1 is a fist.</summary>
     public void Curl(string side, Quaternion hand, float amount)
     {
         float sign = side == "L" ? 1f : -1f; // Palms face down in the T-pose.
-        string[] names = { "Index", "Middle", "Ring", "Pinky" };
-        for (int f = 0; f < names.Length; f++)
+        for (int finger = 0; finger < 5; finger++)
         {
             Quaternion turn = hand;
-            for (int joint = 1; joint <= 3; joint++)
+            for (int joint = 0; joint < 3; joint++)
             {
-                turn *= Quaternion.Euler(0f, 0f, sign * (joint == 1 ? 62f : 72f) * Mathf.Clamp01(amount * (0.9f + 0.09f * f)));
-                Turn($"Hand{names[f]}{joint}.{side}", turn);
+                turn *= finger == 4
+                    ? Quaternion.Euler(0f, sign * 22f * amount, sign * 12f * amount)
+                    : Quaternion.Euler(0f, 0f, sign * (joint == 0 ? 62f : 72f) * Mathf.Clamp01(amount * (0.9f + 0.09f * finger)));
+                TurnFinger(side, finger, joint, turn);
             }
         }
-        Quaternion thumb = hand;
-        for (int joint = 1; joint <= 3; joint++)
+    }
+
+    /// <summary>Bends every finger joint by its own angle, and turns the thumb "across" the palm. See Grip.</summary>
+    public void Bend(string side, Quaternion hand, float[] bends, float across)
+    {
+        for (int finger = 0; finger < 5; finger++)
         {
-            thumb *= Quaternion.Euler(0f, sign * 22f * amount, sign * 12f * amount);
-            Turn($"HandThumb{joint}.{side}", thumb);
+            Quaternion turn = finger == 4 ? hand * Quaternion.Euler(0f, side == "R" ? across : -across, 0f) : hand;
+            for (int joint = 0; joint < 3; joint++)
+            {
+                turn *= Grip.Bend(side, finger, bends[finger * 3 + joint]);
+                TurnFinger(side, finger, joint, turn);
+            }
         }
+    }
+
+    void TurnFinger(string side, int finger, int joint, Quaternion turn)
+    {
+        int i = fingers[(side == "L" ? 0 : 15) + finger * 3 + joint];
+        bones[i].rotation = transform.rotation * turn * rest[i];
     }
 }

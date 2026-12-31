@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// A pot on the stove. Put in the ingredients of a recipe one by one and it starts to cook. When it is done,
+/// A pot on the stove. Put in the cut ingredients of a recipe one by one and it starts to cook. When it is done,
 /// bowls can be filled from it until it is empty.
 /// </summary>
 public class SoupPot : MonoBehaviour, IUsable
@@ -24,7 +24,7 @@ public class SoupPot : MonoBehaviour, IUsable
     int bowls;
     Material material;
     Vector3 full;
-    float level = 1f;
+    float level = 1f, splash = 10f; // Splash: seconds since something last went in or out.
 
     bool Ready => soup != null && cooked >= soup.cookingSeconds;
 
@@ -50,6 +50,8 @@ public class SoupPot : MonoBehaviour, IUsable
         // A little simmering, and the level drops with every bowl.
         level = Mathf.MoveTowards(level, Ready ? (float)bowls / soup.bowls : 1f, Time.deltaTime * 0.8f);
         float simmer = soup != null && !Ready ? 0.004f * Mathf.Sin(Time.time * 13f) : 0f;
+        splash += Time.deltaTime;
+        simmer += 0.022f * Mathf.Exp(-3.5f * splash) * Mathf.Sin(splash * 17f);
         surface.transform.localPosition = full + Vector3.up * (simmer - depth * (1f - level));
         SetSteam(soup == null ? 0f : Ready ? 4f : 7f);
     }
@@ -65,13 +67,13 @@ public class SoupPot : MonoBehaviour, IUsable
         possible = false;
         if (Ready)
         {
-            if (hands.Bowl != null) return "Serve the soup you are holding";
+            if (hands.Bowl == null || hands.Bowl.Soup != null) return "Needs an empty bowl";
             possible = true;
             return $"Fill a bowl of {soup.title} ({bowls} left)";
         }
         if (soup != null) return $"{soup.title} is cooking: {Mathf.CeilToInt(soup.cookingSeconds - cooked)}";
 
-        // Suggest something from the basket that leads to a soup.
+        // See if what the player holds leads to a soup.
         if (hands.Bowl != null) return "Your hands are full";
         if (Choose(hands, out Ingredient ingredient, out SoupRecipe recipe))
         {
@@ -89,8 +91,9 @@ public class SoupPot : MonoBehaviour, IUsable
 
     void Fill(FirstPersonHands hands)
     {
-        if (!Ready || hands.Bowl != null) return;
-        hands.TakeBowl(soup);
+        if (!Ready || hands.Bowl == null || hands.Bowl.Soup != null) return;
+        hands.Bowl.Pour(soup);
+        splash = 0f;
         if (--bowls > 0) return;
         soup = null;
         cooked = 0f;
@@ -98,10 +101,11 @@ public class SoupPot : MonoBehaviour, IUsable
 
     void Add(FirstPersonHands hands, Ingredient ingredient)
     {
-        Transform item = hands.TakeFromBasket(ingredient);
-        if (item == null) return;
+        if (!hands.Holds(ingredient)) return;
+        Vegetable item = hands.GiveItem();
+        item.Gap = 0.045f; // The slices float apart.
         contents[ingredient] = Count(ingredient) + 1;
-        StartCoroutine(FallIn(item));
+        StartCoroutine(FallIn(item.transform));
 
         foreach (SoupRecipe recipe in recipes)
         {
@@ -119,8 +123,11 @@ public class SoupPot : MonoBehaviour, IUsable
         for (float t = 0f; t < 1f; t += Time.deltaTime / 0.32f)
         {
             item.position = Vector3.Lerp(from, to, t) + Vector3.up * (0.12f * Mathf.Sin(t * Mathf.PI));
+            item.Rotate(0f, 260f * Time.deltaTime, 0f);
             yield return null;
         }
+        splash = 0f;
+        Wobble.Squash(transform, 0.035f);
         for (float t = 0f; t < 1f; t += Time.deltaTime / 1.2f) // Bobs, then sinks.
         {
             item.position = to + Vector3.up * (0.02f * Mathf.Sin(t * 14f) * (1f - t) - 0.14f * t * t);
@@ -155,7 +162,7 @@ public class SoupPot : MonoBehaviour, IUsable
             if (!Fits(candidate)) continue;
             foreach (SoupRecipe.Amount amount in candidate.ingredients)
             {
-                if (Count(amount.ingredient) >= amount.count || !hands.HasInBasket(amount.ingredient)) continue;
+                if (Count(amount.ingredient) >= amount.count || !hands.Holds(amount.ingredient)) continue;
                 ingredient = amount.ingredient;
                 recipe = candidate;
                 return true;
@@ -172,7 +179,7 @@ public class SoupPot : MonoBehaviour, IUsable
         foreach (SoupRecipe.Amount amount in recipe.ingredients)
         {
             int missing = amount.count - Count(amount.ingredient);
-            if (missing > 0) parts.Add($"{missing} {Name(amount.ingredient)}{(missing == 1 ? "" : amount.ingredient is Ingredient.Tomato or Ingredient.Potato ? "es" : "s")}");
+            if (missing > 0) parts.Add($"{missing} {Name(amount.ingredient)}{(missing == 1 ? "" : amount.ingredient is Ingredient.Corn or Ingredient.Rice ? "" : amount.ingredient == Ingredient.Cabbage ? "s" : "es")}");
         }
         return string.Join(" and ", parts);
     }

@@ -62,5 +62,70 @@ Shader "Hidden/Valley/Outline"
             }
             ENDHLSL
         }
+
+        // The item the player looks at, also where something is in front of it. Holds 1 / distance, the nearest wins.
+        Pass
+        {
+            Blend One One
+            BlendOp Max
+            ZWrite Off
+            ZTest Always
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+            float4 Vert(float3 position : POSITION) : SV_POSITION
+            {
+                return TransformObjectToHClip(position);
+            }
+
+            float4 Frag(float4 position : SV_POSITION) : SV_Target
+            {
+                return 1 / LinearEyeDepth(position.z, _ZBufferParams);
+            }
+            ENDHLSL
+        }
+
+        // A solid line just outside that item. Hands and held things in front of it stay clean.
+        Pass
+        {
+            Blend SrcAlpha OneMinusSrcAlpha
+            ZWrite Off
+            ZTest Always
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+
+            half4 _HoverColor;
+            float _HoverWidth;
+
+            half4 Frag(Varyings input) : SV_Target
+            {
+                float2 uv = input.texcoord;
+                if (SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_PointClamp, uv, 0).r > 0) return 0;
+
+                float width = _HoverWidth * _ScreenParams.y / 1080, nearest = 0, away = width + 1;
+                int reach = min((int)ceil(width), 20);
+                for (int y = -reach; y <= reach; y++)
+                for (int x = -reach; x <= reach; x++)
+                {
+                    float there = SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_PointClamp, uv + float2(x, y) / _ScreenParams.xy, 0).r;
+                    if (there <= 0) continue;
+                    nearest = max(nearest, there);
+                    away = min(away, length(float2(x, y)));
+                }
+                if (nearest <= 0 || LinearEyeDepth(SampleSceneDepth(uv), _ZBufferParams) < 1 / nearest - 0.15) return 0;
+                return half4(_HoverColor.rgb, _HoverColor.a * saturate(width + 0.5 - away)); // With a soft outer edge.
+            }
+            ENDHLSL
+        }
     }
 }

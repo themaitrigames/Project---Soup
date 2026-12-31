@@ -4,12 +4,12 @@ using UnityEngine;
 
 /// <summary>
 /// Builds a random, smooth and chubby tomato plant. The same seed always gives the same plant,
-/// and plants with the same seed share their meshes. In game, every tomato can be picked: see Tomato.
+/// and plants with the same seed share their meshes. In game, every tomato can be picked: see Vegetable.
 /// </summary>
 [NoAutoStaticsCleanup] // Plants free their shared meshes themselves in OnDisable.
 [ExecuteAlways]
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
-public class TomatoPlant : MonoBehaviour
+public class TomatoPlant : Plant
 {
     // Submesh order, which is also the material order on the MeshRenderer.
     const int Stem = 0, Leaf = 1, Fruit = 2;
@@ -179,11 +179,11 @@ public class TomatoPlant : MonoBehaviour
         }
     }
 
-    // Adds a collider with a Tomato component for every tomato on the plant.
+    // Adds a collider with a Vegetable component for every tomato on the plant.
     void CreateTomatoes()
     {
         hasTomatoes = true;
-        foreach (Tomato old in GetComponentsInChildren<Tomato>(true)) Destroy(old.gameObject);
+        foreach (Vegetable old in GetComponentsInChildren<Vegetable>(true)) Destroy(old.gameObject);
 
         for (int i = 0; i < shared.tomatoes.Count; i++)
         {
@@ -193,12 +193,11 @@ public class TomatoPlant : MonoBehaviour
             child.transform.SetParent(transform, false);
             child.transform.localPosition = info.center;
             child.AddComponent<SphereCollider>().radius = info.radius;
-            child.AddComponent<Tomato>().Setup(this, i, info.ripeness);
+            child.AddComponent<Vegetable>().Setup(this, i, Ingredient.Tomato, info.ripeness, info.radius);
         }
     }
 
-    /// <summary>Removes a tomato from the plant's own meshes and returns a separate mesh of it.</summary>
-    internal Mesh TakeTomato(int index, out Material[] materials)
+    internal override Mesh Copy(int index, out Material[] materials)
     {
         Material[] all = GetComponent<MeshRenderer>().sharedMaterials;
         materials = new[] { all[Leaf], all[Fruit] };
@@ -230,10 +229,13 @@ public class TomatoPlant : MonoBehaviour
             for (int i = 0; i < indices.Count; i++) indices[i] -= start;
             mesh.SetTriangles(indices, part - Leaf);
         }
+        return mesh;
+    }
 
+    internal override void Remove(int index)
+    {
         picked |= 1 << index;
         if (isActiveAndEnabled) UseMeshes();
-        return mesh;
     }
 
     void BuildMesh(Mesh mesh)

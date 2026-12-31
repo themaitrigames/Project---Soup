@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4890717590686065435}
   - component: {fileID: 5403412752915972795}
   - component: {fileID: 663339476929617339}
+  - component: {fileID: 2030478781601375361}
   m_Layer: 0
   m_Name: Potato3
   m_TagString: Untagged
@@ -116,6 +117,22 @@ LODGroup:
     - renderer: {fileID: 7927934067895225250}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!114 &2030478781601375361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 60194740404922211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12f3472688149b84eac0fc1f3f308e4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CropPlant
+  kind: 1
+  inside: {fileID: 2100000, guid: 8e083c96c69bc1442ad55e0d24bb4fcf, type: 2}
+  outside: {fileID: 2100000, guid: b277a29a0e01676449a4ccc0f6c33a5d, type: 2}
+  mostLength: 0.1
 --- !u!1 &8288945404427952557
 GameObject:
   m_ObjectHideFlags: 0

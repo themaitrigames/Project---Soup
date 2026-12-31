@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 6296094654061423187}
   - component: {fileID: 3556034183537671604}
   - component: {fileID: 1737238524628732889}
+  - component: {fileID: 8622692938370747877}
   m_Layer: 0
   m_Name: Cabbage1
   m_TagString: Untagged
@@ -206,3 +207,19 @@ LODGroup:
     - renderer: {fileID: 6039501842125043496}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!114 &8622692938370747877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7505348119708750196}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12f3472688149b84eac0fc1f3f308e4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CropPlant
+  kind: 2
+  inside: {fileID: 2100000, guid: bc058c11dfb7fe94ba67264959fe70a1, type: 2}
+  outside: {fileID: 2100000, guid: b277a29a0e01676449a4ccc0f6c33a5d, type: 2}
+  mostLength: 0.1

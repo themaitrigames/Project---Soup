@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5255092737236871276}
   - component: {fileID: 7486466636071505177}
   - component: {fileID: 3974600349536693556}
+  - component: {fileID: 4423765947053538896}
   m_Layer: 0
   m_Name: Corn2
   m_TagString: Untagged
@@ -116,6 +117,22 @@ LODGroup:
     - renderer: {fileID: 7184695465868200212}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
+--- !u!114 &4423765947053538896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6463465661389848183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12f3472688149b84eac0fc1f3f308e4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CropPlant
+  kind: 3
+  inside: {fileID: 2100000, guid: ec5ce3857d6894e4a98d28f23e1a6bad, type: 2}
+  outside: {fileID: 2100000, guid: b277a29a0e01676449a4ccc0f6c33a5d, type: 2}
+  mostLength: 0.12
 --- !u!1 &7764870878943786824
 GameObject:
   m_ObjectHideFlags: 0
