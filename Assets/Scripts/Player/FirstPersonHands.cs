@@ -229,6 +229,7 @@ public class FirstPersonHands : MonoBehaviour
         ReachFor(point - chopTurn * Knife.Edge, () =>
         {
             whenThere();
+            GameSounds.Play(Sound.Chop);
             player.Nudge(9f);
         });
         chopping = true;
@@ -247,6 +248,7 @@ public class FirstPersonHands : MonoBehaviour
         Vector3 way = transform.forward;
         way.y = 0f;
         villager.Fall(transform.position + transform.forward * 1.1f, way.normalized * HitPush + Vector3.up);
+        GameSounds.Play(Sound.Hit);
         Kick(new Vector3(0f, 0.2f, -0.5f), 10f);
     }
 
@@ -269,6 +271,7 @@ public class FirstPersonHands : MonoBehaviour
         Bucket = null;
         Knife = null;
         Thrown.Throw(thing.GetComponent<IThrowable>(), velocity, transform.right * 9f);
+        GameSounds.Play(Sound.Throw, 0.5f);
         player.Nudge(8f);
     }
 
@@ -276,6 +279,7 @@ public class FirstPersonHands : MonoBehaviour
     {
         vegetable.Pick(transform.position - vegetable.transform.position);
         TakeItem(vegetable);
+        GameSounds.Play(Sound.Pick);
         player.Nudge(-5f, 4f);
     }
 
@@ -295,6 +299,7 @@ public class FirstPersonHands : MonoBehaviour
 
     public void PutKnife()
     {
+        GameSounds.Play(Sound.Place, 0.6f);
         Knife.PutBack();
         Knife = null;
     }
@@ -328,6 +333,7 @@ public class FirstPersonHands : MonoBehaviour
         {
             Bucket.PutDown(ground.point, turn);
             Bucket = null;
+            GameSounds.Play(Sound.Place);
             player.Nudge(14f);
         }, "L");
     }
@@ -371,11 +377,13 @@ public class FirstPersonHands : MonoBehaviour
         Money += price + tip;
         menu.AddXp(SoupMenu.SoupXp);
         hud.ShowMoney(Money, price + tip, menu);
+        GameSounds.Play(Sound.Coins);
     }
 
     public void Pay(int price)
     {
         Money -= price;
+        GameSounds.Play(Sound.Coins);
         hud.SetMoney(Money);
     }
 

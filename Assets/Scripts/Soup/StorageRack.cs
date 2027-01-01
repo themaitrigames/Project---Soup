@@ -45,6 +45,7 @@ public class StorageRack : MonoBehaviour, IUsable
             SoupBowl bowl = hands.GiveBowl();
             bowl.transform.SetParent(transform, true);
             stacks[stack].Add(bowl);
+            GameSounds.Play(Sound.Place);
             bowl.Loosen(); // From here on the player can take it back.
         });
     }

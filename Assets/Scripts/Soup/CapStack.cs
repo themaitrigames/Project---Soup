@@ -14,6 +14,10 @@ public class CapStack : MonoBehaviour, IUsable
     public void Use(FirstPersonHands hands) => hands.ReachFor(Top, () =>
     {
         Wobble.Squash(transform, 0.12f);
-        hands.Bowl.Pack(Top, () => hands.Kick(new Vector3(0f, -0.55f, 0f), 14f));
+        hands.Bowl.Pack(Top, () =>
+        {
+            hands.Kick(new Vector3(0f, -0.55f, 0f), 14f);
+            GameSounds.Play(Sound.Place, 0.8f);
+        });
     }, "L");
 }

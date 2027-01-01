@@ -183,7 +183,7 @@ public class Weather : MonoBehaviour
     void MapRoofs()
     {
         Transform village = transform.parent.Find("Generated");
-        Transform[] buildings = { village.Find("Houses"), village.Find("SoupShop") };
+        Transform[] buildings = { village.Find("Houses"), village.Find("SoupShop"), transform.parent.Find("Cabin") };
         const int size = 2048;
         var bounds = new Bounds();
         foreach (Transform building in buildings)

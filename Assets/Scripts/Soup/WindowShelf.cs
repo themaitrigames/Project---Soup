@@ -29,6 +29,7 @@ public class WindowShelf : MonoBehaviour, IUsable
             seller = hands;
             SoupBowl bowl = hands.GiveBowl();
             bowls.Add(bowl);
+            GameSounds.Play(Sound.Place);
             ready = Time.time + Settle;
             StartCoroutine(Lower(bowl, point));
         });

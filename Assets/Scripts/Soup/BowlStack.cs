@@ -17,6 +17,7 @@ public class BowlStack : MonoBehaviour, IUsable
     public void Use(FirstPersonHands hands) => hands.ReachFor(Top.position + Vector3.up * 0.06f, () =>
     {
         Wobble.Squash(transform, 0.07f);
+        GameSounds.Play(Sound.Place, 0.7f);
         if (hands.Bowl != null) Destroy(hands.GiveBowl().gameObject);
         else hands.TakeBowl(Instantiate(bowlPrefab, Top.position, Top.rotation), 1.27f); // The bowls on the table are bigger.
     });

@@ -5,10 +5,12 @@ Updated 2027-01-01, for a new chat that has not seen the earlier work.
 ## Where things stand
 
 - First-person soup shop game in a village. The shop is called **Soup Valley**. Unity 6000.7.0f1, URP. Main scene: `Assets/Scenes/Village.unity`.
-- Branch `URP/Level_Design` (main branch is `main`). The last commit at the time of writing is `a3fb65a` "Add grain mill, river water, painted UI and Soup Valley signs". The work of 2027-01-01 (broken mill and repair, XP and unlocking, specific orders, storage racks, cap colours, bridge fix) came after it; check `git status` to see if it is committed.
+- Branch `URP/Level_Design` (main branch is `main`). The last commit is `10691ba` "Add soup unlocking with XP, specific orders, mill repair and storage racks".
+- **Everything after that commit is not committed:** the story opening, the radio tutorial, the voice, sounds and music. Check `git status`. The user has not asked for a commit yet.
 - The full loop is playable: fetch water, harvest, cut or grind, cook, fill, cap, store or serve, get paid and XP, unlock more soups.
 - The game starts with only Red Lantern on the menu and a broken mill.
-- No code is in progress. The user is deciding the story and how the game starts; see "Story and opening". The story is only discussed, nothing of it is built.
+- The game now opens with the burning village, the player waking up in a cabin, and Stephen on the radio teaching the first soup. See "Story and opening".
+- No code is in progress. The user is playing it themselves and sends feedback.
 
 ## How the user wants to work
 
@@ -17,7 +19,8 @@ Updated 2027-01-01, for a new chat that has not seen the earlier work.
 - Mention problems you notice in a line or two. Do not fix them uninvited.
 - If a request is ambiguous, ask one short question.
 - If something breaks saves, orphans data or needs manual steps, say so before doing it.
-- Commit or push only when asked. The user writes English and Hinglish.
+- Commit or push only when asked. The user writes English and Hinglish; answer in the language they use, in simple words.
+- Do not make recordings unless asked. The user stopped the last one and prefers to play the game themselves.
 
 ## The game now
 
@@ -96,7 +99,12 @@ The player holds one thing at a time.
 | `Characters/Legs.cs`, `Ragdoll.cs`, `CharacterRig.cs` | Walking with planted feet, physics when hit, the skeleton |
 | `Characters/CustomerSpawner.cs` | Sends customers and roaming villagers |
 | `Motion.cs`, `Wobble.cs` | Springy motion |
-| `OutlineFeature.cs` | Ink lines and the white hover outline |
+| `OutlineFeature.cs` | Ink lines, the white hover outline (`Hovered`) and the golden pulsing one of the tutorial (`Marked`) |
+| `GameSounds.cs` | Effects, footsteps, pot, mill, river, birds and music, and how they get softer while somebody talks. On the object `Sounds` |
+| `Story/Opening.cs` | The whole opening: waking up, the radio call, and the 18 tutorial steps (the `Goal` enum) |
+| `Story/BurningVillage.cs`, `FallingHouse.cs`, `Fleer.cs` | The fire scene. The village is put back afterwards |
+| `Story/StoryVoice.cs` | Plays spoken lines one by one, with subtitles |
+| `Story/Radio.cs`, `CabinDoor.cs`, `ItemMark.cs` | The radio and its static, the cabin door, and the arrow over the item that is needed |
 
 - **Recipes:** `Assets/Recipes/*.asset`, with the level, cost, cap colour and the picture for the customer's bubble (`Assets/Textures/Village/Order*.png`). A new one must also be added to `Pot` and `Menu Board` in `Assets/Prefabs/Village/SoupShop.prefab`, and needs a row on the painted board and in the panel, which both have six.
 - **Crop prefabs:** `Assets/Prefabs/Valley/{Potato,Corn,Cabbage,Rice}1` to `3`.
@@ -113,32 +121,47 @@ The player holds one thing at a time.
 - The ends of the pot handles sit just inside the pot's wall. Deeper, and the ink lines show through on the inside.
 - Every vegetable's aim collider is 0.1 on purpose. A bigger one on rice blocked the potato behind it.
 
-## Story and opening (being discussed, nothing built)
+## Story and opening (built)
 
-**The user's idea:**
+**The user's plot:**
 
-- The screen starts with the village burning and dead people everywhere.
-- It flashes to the player waking up. Where and how is not decided.
-- A voice-over narrates the game and guides the player in what to do.
-- The soup is made to cure a deadly virus, "or something like that".
+- The game opens with a burning village. It cuts to the player waking up in a small wooden house near a river, without memory.
+- An unknown person on an old radio guides them to an abandoned soup shop. A deadly disease spreads through the valley, and special soups cure it.
+- As the business grows the village comes alive, and strange visitors appear: aliens, mythical creatures, beings from other worlds.
+- The Collector comes down from the sky. The village is under an ancient curse, and he wants a massive amount of money before a deadline, or everyone dies and the village burns again.
+- The player expands to an automated soup factory to pay him, and grows curious about the radio voice.
+- The voice turns out to have a dark connection to the Collector and the first disaster.
 
-**Where it stands:** the user is asking ChatGPT for three story directions, with a prompt that holds only the idea above. They will bring the answer later. Then help them see which parts fit this game.
+Only the opening and the first lesson are built. The visitors, the Collector, the deadline and the truth about the voice are not.
 
-**Claude's suggestions, which the user has not accepted or rejected:**
+**What happens now** (object `Story` in the Village scene; switch it off to start right at the shop):
 
-- The burning village is a future to prevent. It burned because people set fire to the houses to stop the virus.
-- The fire cuts to the fire under the pot, and the player wakes up on the shop floor with the village alive outside.
-- The voice is the grandmother who owned the shop, and who turns out to be the first victim. Other options: the pot itself, or the player from the future.
-- Only the opening is dark. The game stays cozy, with some dread behind it.
-- The first soup is made without time pressure. The player then turns a CLOSED sign to OPEN, and only then do customers come.
-- Only Red Lantern is available at first; the other soups are bought.
+1. **The fire:** about 27 s, with houses falling, people fleeing and a sudden cut to black.
+2. **Waking up:** about 30 s. In the dark the river, birds, radio static and a muffled voice come in, like in a dream. The eyes open blurry and fall shut, the player tries to get up, sinks back, sits up, looks around and stands facing the door. Sight and sound get clearer on the way.
+3. **The call:** the voice looks for anybody in the village. It does not know the player is there. Its 5 lines repeat until the player picks up the radio. Its name in the subtitles is "Voice".
+4. **The talk:** he is surprised that somebody answers. He is called "Radio" until he says "My name is Stephen. You can trust me.", and "Stephen" from then on.
+5. **The door** of the cabin stays closed until he has said to go out. Then the player opens it with E.
+6. **The lesson:** 18 steps with one action each, from walking to the shop to selling the first bowl. He speaks first, then the task and the arrow appear, and 1.3 s of quiet follows each step. The arrow is seen through walls and follows what the player holds, also for the second and third tomato. "Put the bucket down" and "Wait for the soup" have no arrow on purpose.
+7. No customers come until the first soup is cooking.
 
-**Open questions:** is the burning village the future or the past, who is the voice, why is a cure sold for money, and how does hitting villagers fit a story about saving them.
+**What the user asked for and why it is like this:** waking up must feel like a person waking, not a camera move to the radio. Instructions must never come together, and need natural pauses. The radio voice must not know the player until they answer. The ambience must feel like ambience and not like noise: single bird calls with silence in between, and a soft river that is only heard nearby.
+
+**Voice and sound:**
+
+- All lines are in `Voice Lines.md`, with the emotion tags and where each one goes. The clips are in `Assets/Audio/Story/Voices`.
+- Made with the user's own ElevenLabs account: model `eleven_v4`, voice ID `DQ5vj73nMrPY3wKAe5LF`. Sounds: `eleven_text_to_sound_v2`. Music: `music_v1`.
+- The key is in the Windows user variable `ELEVENLABS_API_KEY`. Read it from there, never print it, and never ask the user to paste it. It cannot read the balance.
+- The user has about 20,000 credits for all voice, music and sounds of this project, and wants them used sparingly. About 3,950 are used. The music part of that, 1,550, is an estimate.
+- Voice clips are levelled to about -18 or -19 LUFS. Do the same with new ones.
+- 9 radio clips are not used any more: `Radio_01` to `04`, `07_Water`, `09_Tomato`, `10_Cut`, `11_FillPot` and `13_Bowl`. `RadioCall.wav` is not used either. They are still in the project.
+- The five cries in the fire are subtitles only. They need voices from the user.
+- Claude cannot hear the sounds, only measure them. Say so.
 
 ## Known issues, not fixed
 
-- There is no opening: the first customer sets off as soon as the scene starts and waits only 60 to 100 s, so a new player will probably lose the first customers.
-- There is no save system, so an opening would play every time, and money, XP, unlocked soups and the mill start over every time.
+- There is no save system, so the whole opening plays every time, without a way to skip it. Money, XP, unlocked soups and the mill also start over.
+- The arrow is not shown when the item is outside the view; nothing points to the side.
+- ElevenLabs: the free plan asks for credit in the game and does not allow music downloads. Check the plan before a release.
 - With more soups unlocked, 60 to 100 s may be too short for a customer, because there is only one pot. Not tried yet.
 - Nothing in the game tells which cap belongs to which soup. Claude offered to show the cap in the unlock panel.
 - The caps in the cap stacks are all red. A cap gets its colour when it is put on.
@@ -161,6 +184,9 @@ The player holds one thing at a time.
 - Since the mill and the water were added, Red Lantern was cooked and served from river to bowl. Garden Gate was cooked with the pot already filled, and Miller's Congee and Golden Trail Chowder were started with powder before water was needed.
 - On 2027-01-01, also in Play Mode with simulated input and 0 errors: the unlock panel with gamepad and mouse, orders (right and wrong soup, by hand and from the window shelf), the mill from repair to ground rice, the racks (stacking, taking the lowest bowl, full), and the cap colours.
 - The player got stuck on both bridges, because the check for deep water looked through the gaps between the planks. Fixed in `FirstPersonPlayer.CanStand`; 8 of 8 crossings work at walking speed, and the river still stops the player. Running over the bridge was not tested.
+- The first version of the radio lesson, with 10 steps, was played by script from the fire to the first sale.
+- The present version was played by script from the fire to walking out of the cabin door, and an earlier run got as far as pouring the water into the pot. **The steps after that, from putting the bucket down to selling the bowl, were not tested since there are 18 steps.** The golden line was not seen on screen yet, only the white one.
+- The wider letter spacing (6 for outlined text, 2 for the rest) was seen on subtitles, hints and the task card, not in the unlock panel.
 - Not tested: playing from level 1 to 6 by hand, a real mouse and keyboard, other screen shapes, or a build.
 
 ## Plan agreed with the user
@@ -176,7 +202,7 @@ The player holds one thing at a time.
 
 The earlier plan also had a cheap "mixed soup" for unknown mixes. It was left out because the pot now refuses those mixes.
 
-The story and the opening came up after this plan and have no place in it yet.
+The story came up after this plan. Its opening is **done**; the rest of the plot has no place in the plan yet.
 
 This is a plan, not permission to start. Ask the user which part they want next.
 
@@ -197,6 +223,9 @@ unity command editor set_auto_tick --enabled false     # when finished
 
 - In eval scripts, the timeout in `Wait.Until(condition, timeout)` is in milliseconds.
 - Keep test scripts outside `Assets/`.
+- After a recompile, wait until `unity command editor status` says `status: ready`. The first compile of a session can take over a minute.
+- A recording with `AudioRenderer` takes the sound away from the speakers. If one is stopped halfway, call `AudioRenderer.Stop()`, or the user hears nothing in the game.
+- `Opening` runs before other scripts (order -100), so its `Awake` comes before theirs.
 - Take pictures in Play Mode. Pictures taken in Edit Mode can be out of date.
 - If a script file cannot be overwritten because another program has it open, write the new version to the project's `Temp` folder and move it over the old file.
 - Scripts of the last session are in `C:\Users\vdhir\AppData\Local\Temp\claude\s\165911339373\scratchpad` and may be deleted at any time. Useful ones: `paint2.py` (the signs), `art.py` with `mock.py` (the UI pictures), `ui2.cs` (rebuilds the HUD prefab), `uit3.cs` and `uit4.cs` (UI tests), `watert.cs` (river to bowl), `grind.cs` (the mill).

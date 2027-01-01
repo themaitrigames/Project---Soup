@@ -163,6 +163,8 @@ public abstract class Villager : MonoBehaviour
     /// <summary>They are on their feet again, and run.</summary>
     protected abstract void Flee();
 
+    protected void Hurry() => running = true;
+
     protected void CalmDown() => running = false;
 
     // Returns true as long as they are not back on their feet.

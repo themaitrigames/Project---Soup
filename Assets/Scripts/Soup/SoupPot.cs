@@ -44,7 +44,11 @@ public class SoupPot : MonoBehaviour, IUsable
         if (soup != null && !Ready)
         {
             cooked += Time.deltaTime;
-            if (Ready) bowls = soup.bowls;
+            if (Ready)
+            {
+                bowls = soup.bowls;
+                GameSounds.Play(Sound.SoupReady, 0.7f);
+            }
         }
         float done = soup == null ? 0f : Mathf.Clamp01(cooked / soup.cookingSeconds);
         material.SetColor(BaseColor, Color.Lerp(water, soup != null ? soup.color : water, Mathf.SmoothStep(0f, 1f, done * 1.4f)));
@@ -100,6 +104,8 @@ public class SoupPot : MonoBehaviour, IUsable
 
     public bool IsCooking => soup != null && !Ready;
 
+    public bool HasWater => hasWater;
+
     /// <summary>How far the soup is, from 0 to 1.</summary>
     public float Done => soup != null ? Mathf.Clamp01(cooked / soup.cookingSeconds) : 0f;
 
@@ -122,6 +128,7 @@ public class SoupPot : MonoBehaviour, IUsable
         bucket.SetFull(false);
         hasWater = true;
         splash = 0f;
+        GameSounds.Play(Sound.Splash);
         Wobble.Squash(transform, 0.05f);
     }
 
@@ -129,6 +136,7 @@ public class SoupPot : MonoBehaviour, IUsable
     {
         if (!Ready || hands.Bowl == null || hands.Bowl.Soup != null) return;
         hands.Bowl.Pour(soup);
+        GameSounds.Play(Sound.Splash, 0.6f);
         splash = 0f;
         if (--bowls > 0) return;
         soup = null;
@@ -164,6 +172,7 @@ public class SoupPot : MonoBehaviour, IUsable
             yield return null;
         }
         splash = 0f;
+        GameSounds.Play(Sound.Splash, 0.5f);
         Wobble.Squash(transform, 0.035f);
         for (float t = 0f; t < 1f; t += Time.deltaTime / 1.2f) // Bobs, then sinks.
         {

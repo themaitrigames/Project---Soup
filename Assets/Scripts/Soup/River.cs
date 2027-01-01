@@ -25,6 +25,10 @@ public class River : MonoBehaviour, IUsable
     public void Use(FirstPersonHands hands)
     {
         if (!body.Raycast(new Ray(hands.transform.position, hands.transform.forward), out RaycastHit hit, FirstPersonHands.Reach)) return;
-        hands.ReachFor(hit.point, () => ((WaterBucket)hands.Bucket).SetFull(true), "L");
+        hands.ReachFor(hit.point, () =>
+        {
+            ((WaterBucket)hands.Bucket).SetFull(true);
+            GameSounds.Play(Sound.Splash);
+        }, "L");
     }
 }

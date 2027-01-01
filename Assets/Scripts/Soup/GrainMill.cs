@@ -57,6 +57,7 @@ public class GrainMill : MonoBehaviour, IUsable
     void Update()
     {
         speed = Mathf.MoveTowards(speed, current != null ? 1f : 0f, Time.deltaTime * 1.5f);
+        GameSounds.Mill(transform.position, speed);
         stone.Rotate(0f, 200f * speed * Time.deltaTime, 0f);
         wheel.Rotate(0f, 0f, 420f * speed * Time.deltaTime);
 

@@ -9,7 +9,7 @@ using UnityEngine.Rendering.Universal;
 /// <summary>
 /// Draws thin ink lines around objects whose material has the "OutlineMask" pass switched on.
 /// Those objects are first drawn into a mask, then lines are added where the mask has an edge.
-/// The item the player looks at gets a solid line around it in the same way.
+/// The item the player looks at gets a solid line around it in the same way, and so does the one the tutorial points at.
 /// </summary>
 public class OutlineFeature : ScriptableRendererFeature
 {
@@ -25,15 +25,21 @@ public class OutlineFeature : ScriptableRendererFeature
     [Tooltip("Line width in pixels on a screen 1080 pixels high.")]
     [SerializeField, Range(1f, 10f)] float hoverWidth = 4f;
 
+    [Tooltip("For the item the tutorial points at. The line pulses.")]
+    [SerializeField] Color markColor = new Color(1f, 0.74f, 0.16f);
+
     /// <summary>The item to draw a solid line around, or null.</summary>
     public static Transform Hovered { get; set; }
+
+    /// <summary>The item the tutorial points at, or null.</summary>
+    public static Transform Marked { get; set; }
 
     static class Ids
     {
         public static readonly int color = Shader.PropertyToID("_OutlineColor"), settings = Shader.PropertyToID("_OutlineSettings"), hoverColor = Shader.PropertyToID("_HoverColor"), hoverWidth = Shader.PropertyToID("_HoverWidth");
     }
 
-    Material material;
+    Material material, markMaterial;
     OutlinePass pass;
 
     public override void Create()
@@ -50,8 +56,15 @@ public class OutlineFeature : ScriptableRendererFeature
         material.SetVector(Ids.settings, new Vector4(width, fade.x, fade.y, 0f));
         material.SetColor(Ids.hoverColor, hoverColor);
         material.SetFloat(Ids.hoverWidth, hoverWidth);
+        if (markMaterial == null) markMaterial = CoreUtils.CreateEngineMaterial(shader);
+        Color pulse = markColor;
+        pulse.a *= 0.75f + 0.25f * Mathf.Sin(Time.time * 5f);
+        markMaterial.SetColor(Ids.hoverColor, pulse);
+        markMaterial.SetFloat(Ids.hoverWidth, hoverWidth * 1.5f);
         pass.material = material;
+        pass.markMaterial = markMaterial;
         pass.hovered = type == CameraType.Game && Hovered != null ? Hovered : null;
+        pass.marked = type == CameraType.Game && Marked != null && Marked != Hovered ? Marked : null;
         pass.ConfigureInput(ScriptableRenderPassInput.Depth);
         renderer.EnqueuePass(pass);
     }
@@ -59,14 +72,15 @@ public class OutlineFeature : ScriptableRendererFeature
     protected override void Dispose(bool disposing)
     {
         CoreUtils.Destroy(material);
-        material = null;
+        CoreUtils.Destroy(markMaterial);
+        material = markMaterial = null;
     }
 
     class OutlinePass : ScriptableRenderPass
     {
-        public Material material;
-        public Transform hovered;
-        readonly List<MeshFilter> shapes = new List<MeshFilter>();
+        public Material material, markMaterial;
+        public Transform hovered, marked;
+        readonly List<MeshFilter> hoveredShapes = new List<MeshFilter>(), markedShapes = new List<MeshFilter>();
 
         class HoverData
         {
@@ -121,13 +135,14 @@ public class OutlineFeature : ScriptableRendererFeature
                 builder.SetRenderFunc(static (LineData d, RasterGraphContext context) => Blitter.BlitTexture(context.cmd, d.mask, new Vector4(1f, 1f, 0f, 0f), d.material, 0));
             }
 
-            if (hovered != null) AddHover(graph, resources, size);
+            if (marked != null) AddHover(graph, resources, size, marked, markedShapes, markMaterial);
+            if (hovered != null) AddHover(graph, resources, size, hovered, hoveredShapes, material);
         }
 
         // The whole item goes into a mask of its own, then a line is drawn just outside of it.
-        void AddHover(RenderGraph graph, UniversalResourceData resources, TextureDesc size)
+        static void AddHover(RenderGraph graph, UniversalResourceData resources, TextureDesc size, Transform item, List<MeshFilter> shapes, Material material)
         {
-            hovered.GetComponentsInChildren(shapes);
+            item.GetComponentsInChildren(shapes);
             shapes.RemoveAll(static shape => shape.sharedMesh == null || shape.TryGetComponent(out MeshRenderer drawn) && !drawn.enabled);
 
             size.name = "Hover Mask";

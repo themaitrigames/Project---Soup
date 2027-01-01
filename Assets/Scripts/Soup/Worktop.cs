@@ -19,7 +19,11 @@ public class Worktop : MonoBehaviour, IUsable
     {
         if (!FindRoom(hands, out Vector3 point)) return;
         if (hands.Knife != null) hands.ReachFor(hands.Knife.Home, hands.PutKnife);
-        else hands.ReachFor(point + Vector3.up * 0.1f, () => hands.GiveItem().PutDown(point, hands.transform.right));
+        else hands.ReachFor(point + Vector3.up * 0.1f, () =>
+        {
+            hands.GiveItem().PutDown(point, hands.transform.right);
+            GameSounds.Play(Sound.Place, 0.5f);
+        });
     }
 
     // Only on top, and not where something else is. The closest free place counts.
