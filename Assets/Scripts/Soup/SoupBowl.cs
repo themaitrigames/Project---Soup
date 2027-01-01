@@ -8,7 +8,7 @@ public class SoupBowl : MonoBehaviour, IUsable, IThrowable
     [SerializeField] Renderer surface;
     [SerializeField] Transform cap;
 
-    Material material;
+    Material material, capMaterial;
     BoxCollider body; // Only once it has been thrown or put down.
 
     /// <summary>The soup in it, or null when it is empty.</summary>
@@ -46,10 +46,12 @@ public class SoupBowl : MonoBehaviour, IUsable, IThrowable
         surface.transform.localScale = size;
     }
 
-    /// <summary>Puts a cap on, that comes from "from".</summary>
+    /// <summary>Puts a cap on, that comes from "from". Every soup has its own colour of cap.</summary>
     public void Pack(Vector3 from, Action whenClosed)
     {
         IsPacked = true;
+        capMaterial = cap.GetComponent<Renderer>().material;
+        capMaterial.SetColor("_BaseColor", Soup.capColor);
         StartCoroutine(Close(from, whenClosed));
     }
 
@@ -68,7 +70,7 @@ public class SoupBowl : MonoBehaviour, IUsable, IThrowable
         whenClosed();
     }
 
-    // ---------------------------------------------------------------- On the window shelf, or after a throw
+    // ---------------------------------------------------------------- On the window shelf or a storage rack, or after a throw
 
     public string Hint(FirstPersonHands hands, out bool possible)
     {
@@ -80,6 +82,7 @@ public class SoupBowl : MonoBehaviour, IUsable, IThrowable
     {
         if (!body.enabled) return; // A customer was faster.
         body.enabled = false;
+        transform.SetParent(null, true); // Off the storage rack.
         hands.TakeBowl(this);
     });
 
@@ -112,5 +115,9 @@ public class SoupBowl : MonoBehaviour, IUsable, IThrowable
         surface.enabled = false;
     }
 
-    void OnDestroy() => Destroy(material);
+    void OnDestroy()
+    {
+        Destroy(material);
+        Destroy(capMaterial);
+    }
 }

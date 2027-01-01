@@ -66,7 +66,10 @@ public class FirstPersonHands : MonoBehaviour
     float clock, reach, taken, takenSize, pressed = -1f;
     bool chopping, swinging, moving; // Swinging: to hit or throw.
     // Moving: the held thing goes along with the hand that reaches.
-    int money;
+    SoupMenu menu;
+
+    /// <summary>What the player has, in $.</summary>
+    public int Money { get; private set; }
 
     /// <summary>The bowl in the right hand, empty or with soup, if any.</summary>
     public SoupBowl Bowl { get; private set; }
@@ -91,6 +94,7 @@ public class FirstPersonHands : MonoBehaviour
         attack = actions.FindAction("Player/Attack", true);
         interact = actions.FindAction("Player/Interact", true);
         toss = actions.FindAction("Player/Throw", true);
+        menu = FindAnyObjectByType<SoupMenu>();
         rig = library.CreateArms(0, sleeves, hands, skin, transform);
         rig.transform.localPosition = bodyOffset;
         var body = rig.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -149,7 +153,7 @@ public class FirstPersonHands : MonoBehaviour
     {
         if (vegetable != null) vegetable.MakeShape();
         else if (thing is Bucket bucket && IsEmpty) vegetable = bucket.Aimed(this); // The one that would be taken.
-        OutlineFeature.Hovered = vegetable != null ? vegetable.transform : thing is Component item and not Worktop and not WindowShelf and not River and not Customer ? item.transform : null;
+        OutlineFeature.Hovered = vegetable != null ? vegetable.transform : thing is Component item and not Worktop and not WindowShelf and not StorageRack and not River and not Customer ? item.transform : null;
     }
 
     void OnDisable() => OutlineFeature.Hovered = null;
@@ -177,7 +181,8 @@ public class FirstPersonHands : MonoBehaviour
                 if (!Physics.Raycast(behind.point + ray.direction * 0.002f, ray.direction, out behind, Reach, layers, QueryTriggerInteraction.Ignore)) break;
                 thing = behind.collider.GetComponentInParent<IUsable>();
             }
-            if (Bowl != null && thing is SoupBowl && Physics.Raycast(hit.collider.bounds.center, Vector3.down, out behind, 0.3f, layers, QueryTriggerInteraction.Ignore))
+            if (Bowl != null && thing is SoupBowl stored && stored.GetComponentInParent<StorageRack>() is { } rack) thing = rack;
+            else if (Bowl != null && thing is SoupBowl && Physics.Raycast(hit.collider.bounds.center, Vector3.down, out behind, 0.3f, layers, QueryTriggerInteraction.Ignore))
                 thing = behind.collider.GetComponentInParent<IUsable>();
             if (hit.distance < HitReach) villager = hit.collider.GetComponentInParent<Villager>();
             if (thing != null || villager != null) return;
@@ -363,8 +368,15 @@ public class FirstPersonHands : MonoBehaviour
 
     public void Earn(int price, int tip)
     {
-        money += price + tip;
-        hud.ShowMoney(money, price + tip);
+        Money += price + tip;
+        menu.AddXp(SoupMenu.SoupXp);
+        hud.ShowMoney(Money, price + tip, menu);
+    }
+
+    public void Pay(int price)
+    {
+        Money -= price;
+        hud.SetMoney(Money);
     }
 
     // ---------------------------------------------------------------- Posing

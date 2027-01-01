@@ -4,13 +4,14 @@ using UnityEngine;
 
 /// <summary>
 /// A pot on the stove. Pour in a bucket of water, put in the cut or ground ingredients of a recipe one by one and it starts to cook. When it is done,
-/// bowls can be filled from it until it is empty. The next soup needs new water.
+/// bowls can be filled from it until it is empty. The next soup needs new water. Only soups that are on the menu can be made.
 /// </summary>
 public class SoupPot : MonoBehaviour, IUsable
 {
     static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
 
     [SerializeField] SoupRecipe[] recipes;
+    [SerializeField] SoupMenu menu;
     [Tooltip("The surface of the water or soup.")]
     [SerializeField] Renderer surface;
     [SerializeField] ParticleSystem steam;
@@ -88,6 +89,7 @@ public class SoupPot : MonoBehaviour, IUsable
             possible = true;
             return $"Add the {Name(ingredient)}";
         }
+        if (hands.Item != null && !System.Array.Exists(recipes, recipe => menu.IsUnlocked(recipe) && recipe.Needed(hands.Item.Kind) > 0)) return "No soup on your menu needs this";
         if (hands.Item != null && !hands.Item.IsReady) return hands.Item.Kind == Ingredient.Rice ? "Grind it in the mill first" : hands.Item.Kind == Ingredient.Corn ? "Cut or grind it first" : "Cut it first";
         if (contents.Count == 0) return "Ready for ingredients";
         return hands.Item != null ? "Needs " + Missing(Goal()) : null;
@@ -183,6 +185,7 @@ public class SoupPot : MonoBehaviour, IUsable
     // Whether what is in the pot can still become this soup.
     bool Fits(SoupRecipe recipe)
     {
+        if (!menu.IsUnlocked(recipe)) return false;
         foreach (KeyValuePair<Ingredient, int> item in contents)
             if (item.Value > recipe.Needed(item.Key)) return false;
         return true;

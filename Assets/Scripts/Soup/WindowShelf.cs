@@ -67,7 +67,7 @@ public class WindowShelf : MonoBehaviour, IUsable
         bowl.Loosen(); // From here on the player can take it back.
     }
 
-    // Every bowl goes to the closest customer who waits.
+    // Every bowl goes to the closest customer who waits for that soup.
     void Update()
     {
         if (bowls.Count == 0 || Time.time < ready) return;
@@ -81,11 +81,11 @@ public class WindowShelf : MonoBehaviour, IUsable
             foreach (Customer customer in customers)
             {
                 float away = Vector3.Distance(customer.transform.position, bowls[i].transform.position);
-                if (!customer.IsWaiting || away >= least) continue;
+                if (!customer.IsWaiting || customer.Order != bowls[i].Soup || away >= least) continue;
                 least = away;
                 closest = customer;
             }
-            if (closest == null) return;
+            if (closest == null) continue;
             closest.Take(bowls[i], seller);
             bowls.RemoveAt(i);
         }

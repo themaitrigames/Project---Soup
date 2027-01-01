@@ -28,3 +28,7 @@ MonoBehaviour:
   bowls: 4
   price: 40
   color: {r: 0.72, g: 0.42, b: 0.16, a: 1}
+  capColor: {r: 0.6, g: 0.25, b: 0.85, a: 1}
+  level: 6
+  cost: 300
+  bubble: {fileID: 2800000, guid: 58d4370b56d2fac418770449b2c9a755, type: 3}

@@ -113,6 +113,7 @@ public class FirstPersonPlayer : MonoBehaviour
     bool CanStand(Vector3 direction)
     {
         Vector3 ahead = transform.position + direction.normalized * 0.5f + Vector3.up * 1f;
-        return !Physics.Raycast(ahead, Vector3.down, out RaycastHit hit, 8f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) || hit.point.y > WadeDepth;
+        // A ball, because a ray falls through the gaps between the planks of a bridge.
+        return !Physics.SphereCast(ahead, 0.1f, Vector3.down, out RaycastHit hit, 8f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) || hit.point.y > WadeDepth;
     }
 }

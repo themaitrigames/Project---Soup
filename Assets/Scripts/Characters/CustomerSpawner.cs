@@ -27,6 +27,7 @@ public class CustomerSpawner : MonoBehaviour
 
     readonly List<Transform> free = new List<Transform>();
     System.Random random;
+    SoupMenu menu;
     Transform player;
     float wait;
 
@@ -40,6 +41,7 @@ public class CustomerSpawner : MonoBehaviour
     {
         random = new System.Random();
         free.AddRange(spots);
+        menu = FindAnyObjectByType<SoupMenu>();
         var walker = FindAnyObjectByType<FirstPersonPlayer>();
         if (walker != null) player = walker.transform;
         for (int i = 0; i < roamers; i++)
@@ -58,7 +60,7 @@ public class CustomerSpawner : MonoBehaviour
         Transform spot = free[random.Next(free.Count)];
         free.Remove(spot);
         var customer = Create<Customer>("Customer");
-        customer.Begin(library.CreateVillager(random, customer.transform), routes[random.Next(routes.Length)].points, spot, bubble, player, Roll(patience), random);
+        customer.Begin(library.CreateVillager(random, customer.transform), routes[random.Next(routes.Length)].points, spot, bubble, menu.RandomSoup(random), player, Roll(patience), random);
         customer.left += c => free.Add(c.Spot);
     }
 

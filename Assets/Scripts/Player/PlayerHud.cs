@@ -5,8 +5,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// What is drawn over the game. Only the dot is always there. The hint, the board of the pot and the price tag
-/// with the money fade in when there is something to say.
+/// What is drawn over the game. Only the dot is always there. The hint, the board of the pot, and the price tag
+/// with the money and the XP meter fade in when there is something to say.
 /// </summary>
 public class PlayerHud : MonoBehaviour
 {
@@ -47,6 +47,7 @@ public class PlayerHud : MonoBehaviour
     [Header("Money")]
     [SerializeField] CanvasGroup money;
     [SerializeField] TMP_Text moneyText, gainText;
+    [SerializeField] XpMeter xp;
 
     InputActionMap map;
     InputAction interact;
@@ -77,9 +78,12 @@ public class PlayerHud : MonoBehaviour
     /// <summary>The pot the player looks at, or null.</summary>
     public void ShowPot(SoupPot looked) => lookedAt = looked;
 
-    public void ShowMoney(int total, int gain)
+    public void SetMoney(int total) => moneyText.text = "$" + total;
+
+    public void ShowMoney(int total, int gain, SoupMenu menu)
     {
-        moneyText.text = "$" + total;
+        xp.Show(menu);
+        SetMoney(total);
         gainText.text = "+$" + gain;
         paid = 0f;
     }
