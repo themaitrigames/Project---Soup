@@ -237,6 +237,7 @@ Delivery: Short, mysterious. Slot: Ending 2
 In Unity: **Story > Burning Village** object, **Cries** list.
 
 ### Cry_01_Help
+Voice ID: `cgSgspJ2msm6clMCkdW9`
 Delivery: Woman, screaming. Slot: Cries 0
 
 ```text
@@ -244,6 +245,7 @@ Delivery: Woman, screaming. Slot: Cries 0
 ```
 
 ### Cry_02_Roof
+Voice ID: `SOYHLrjzK2X1ezoPC6cr`
 Delivery: Man, shouting a warning. Slot: Cries 1
 
 ```text
@@ -251,6 +253,7 @@ Delivery: Man, shouting a warning. Slot: Cries 1
 ```
 
 ### Cry_03_Children
+Voice ID: `EXAVITQu4vr4xnSDxMaL`
 Delivery: Woman, desperate, crying. Slot: Cries 2
 
 ```text
@@ -258,6 +261,7 @@ Delivery: Woman, desperate, crying. Slot: Cries 2
 ```
 
 ### Cry_04_GoBack
+Voice ID: `N2lVS1w4EtoT3dr4eOWO`
 Delivery: Man, shouting. Slot: Cries 3
 
 ```text
@@ -265,8 +269,57 @@ Delivery: Man, shouting. Slot: Cries 3
 ```
 
 ### Cry_05_River
+Voice ID: `IKne3meq5aSn9XLyUdCD`
 Delivery: Man, shouting while running. Slot: Cries 4
 
 ```text
 [shouting, out of breath] Run to the river! Run!
+```
+
+## The Collector (6 lines, one voice)
+
+Voice ID: `GDuNkpe7ZaGP7qw6qZf6`
+
+In Unity: **Collector** object, **Lines** list, in this order.
+
+### Collector_01_Arrival
+Delivery: Furious, booming. Slot: same number in Lines, counted from 0
+
+```text
+[furious, booming, shouting] So! Somebody lit the fire in that old kitchen AGAIN!
+```
+
+### Collector_02_Name
+Delivery: Aggressive, growling. Slot: same number in Lines, counted from 0
+
+```text
+[aggressive, shouting] They call me the COLLECTOR! [growling, menacing] I only come for what is OWED!
+```
+
+### Collector_03_Curse
+Delivery: Angry, thundering. Slot: same number in Lines, counted from 0
+
+```text
+[angry, thundering] This village carries a CURSE! [growling] It is much older than you, [shouting] and it has a PRICE!
+```
+
+### Collector_04_Deadline
+Delivery: Furious, commanding. Slot: same number in Lines, counted from 0
+
+```text
+[furious, commanding, shouting] Bring me the money before the time runs out! [roaring] ALL of it!
+```
+
+### Collector_05_Threat
+Delivery: Enraged. Slot: same number in Lines, counted from 0
+
+```text
+[enraged, shouting] If you do not, everyone here DIES, and the village BURNS! [growling, vicious] AGAIN!
+```
+
+### Collector_06_Leaving
+Delivery: Mocking, then roaring. Slot: same number in Lines, counted from 0
+
+```text
+[mocking, growling] Lovely soup, by the way. [furious, roaring] KEEP SELLING!
 ```

@@ -104,6 +104,7 @@ The player holds one thing at a time.
 | `Story/Opening.cs` | The whole opening: waking up, the radio call, and the 18 tutorial steps (the `Goal` enum) |
 | `Story/BurningVillage.cs`, `FallingHouse.cs`, `Fleer.cs` | The fire scene. The village is put back afterwards |
 | `Story/StoryVoice.cs` | Plays spoken lines one by one, with subtitles |
+| `Story/Collector.cs` | The Collector's visit, test version |
 | `Story/Radio.cs`, `CabinDoor.cs`, `ItemMark.cs` | The radio and its static, the cabin door, and the arrow over the item that is needed |
 
 - **Recipes:** `Assets/Recipes/*.asset`, with the level, cost, cap colour and the picture for the customer's bubble (`Assets/Textures/Village/Order*.png`). A new one must also be added to `Pot` and `Menu Board` in `Assets/Prefabs/Village/SoupShop.prefab`, and needs a row on the painted board and in the panel, which both have six.
@@ -132,7 +133,9 @@ The player holds one thing at a time.
 - The player expands to an automated soup factory to pay him, and grows curious about the radio voice.
 - The voice turns out to have a dark connection to the Collector and the first disaster.
 
-Only the opening and the first lesson are built. The visitors, the Collector, the deadline and the truth about the voice are not.
+Only the opening, the first lesson and a test version of the Collector's visit are built. The visitors, the money he wants, the deadline and the truth about the voice are not.
+
+**The Collector, test version** (object `Collector` in the Village scene, `Story/Collector.cs`): press K in the editor. A rainstorm gathers in 3 s (`Weather.Summon`), he drops out of the sky onto one knee with a bolt of lightning, thunder, smoke and a shaking view, stands up, says his 6 lines in anger, leaps up again and the storm passes, about 51 s. He is a random villager (`looks` = 1) until the user chooses a character. What really makes him come is not decided. Test it with `Story` switched off: with the story on, Stephen's lines cut his off. K only works when the Game window has the focus.
 
 **What happens now** (object `Story` in the Village scene; switch it off to start right at the shop):
 
@@ -151,10 +154,15 @@ Only the opening and the first lesson are built. The visitors, the Collector, th
 - All lines are in `Voice Lines.md`, with the emotion tags and where each one goes. The clips are in `Assets/Audio/Story/Voices`.
 - Made with the user's own ElevenLabs account: model `eleven_v4`, voice ID `DQ5vj73nMrPY3wKAe5LF`. Sounds: `eleven_text_to_sound_v2`. Music: `music_v1`.
 - The key is in the Windows user variable `ELEVENLABS_API_KEY`. Read it from there, never print it, and never ask the user to paste it. It cannot read the balance.
-- The user has about 20,000 credits for all voice, music and sounds of this project, and wants them used sparingly. About 3,950 are used. The music part of that, 1,550, is an estimate.
-- Voice clips are levelled to about -18 or -19 LUFS. Do the same with new ones.
+- The user has about 20,000 credits for all voice, music and sounds of this project, and wants them used sparingly. About 7,260 are used. The music part of that, 3,410, is an estimate.
+- Voice clips are levelled to about -18 or -19 LUFS. Do the same with new ones. The Collector is at -16.5, with more bass and a short echo.
+- The storm sounds (`Assets/Audio/Weather`) are made with ElevenLabs too. The old ones were louder than the voices, and the user could not hear anything. Rain is at -20 LUFS, wind at -22, thunder at -12 to -20, and `Weather` turns them down to 30% while somebody talks. Sunny, mild rain, snow and snowfall have their own soft loops, played by `Weather` and silent until the player wakes up.
+- Music: `GameSounds` plays `ValleyMusic` in the sun, `RainMusic` in rain and storms, `WinterMusic` in snow, and fades between them. The user wants it very soft so that it never irritates: volume 0.15, and 0.05 while somebody talks. The two new ones are 60 s of music and 20 s of silence.
+- The weather runs by itself: sunny, rainy, winter, 15 minutes each, and every game starts sunny. To see one kind at once, change `Test Weather` on the `Weather` object.
 - 9 radio clips are not used any more: `Radio_01` to `04`, `07_Water`, `09_Tomato`, `10_Cut`, `11_FillPot` and `13_Bowl`. `RadioCall.wav` is not used either. They are still in the project.
-- The five cries in the fire are subtitles only. They need voices from the user.
+- The five cries in the fire (`Cry_01` to `05`) each have their own voice. Claude picked them from ElevenLabs' standard voices, as the user asked; the IDs are in `Voice Lines.md`.
+- The Collector gets voice ID `GDuNkpe7ZaGP7qw6qZf6`, chosen by the user. His 6 lines are `Collector_01` to `06`.
+- Customers have no voice. The user decided this.
 - Claude cannot hear the sounds, only measure them. Say so.
 
 ## Known issues, not fixed

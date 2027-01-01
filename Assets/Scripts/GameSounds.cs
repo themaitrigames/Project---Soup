@@ -16,7 +16,9 @@ public class GameSounds : MonoBehaviour
     [SerializeField] AudioSource effects;
     [Header("Loops")]
     [SerializeField] AudioSource boil;
-    [SerializeField] AudioSource mill, river, music;
+    [SerializeField] AudioSource mill, river;
+    [Tooltip("The music on a sunny day, in the rain and in the snow. Very soft.")]
+    [SerializeField] AudioSource music, rainMusic, winterMusic;
     [Header("Birds. One calls now and then, somewhere around the player")]
     [SerializeField] AudioSource bird;
     [SerializeField] AudioClip[] birdCalls;
@@ -35,6 +37,9 @@ public class GameSounds : MonoBehaviour
     {
         if (current != null) current.Play(current.clips[(int)sound], volume);
     }
+
+    /// <summary>False until the player wakes up at the beginning of the story.</summary>
+    public static bool IsAwake => current != null && current.awake;
 
     /// <summary>The river and the birds begin. The music waits until the player can move.</summary>
     public static void WakeUp()
@@ -67,7 +72,7 @@ public class GameSounds : MonoBehaviour
         var surface = FindAnyObjectByType<River>().GetComponent<MeshCollider>();
         water = surface.sharedMesh.vertices;
         for (int i = 0; i < water.Length; i++) water[i] = surface.transform.TransformPoint(water[i]);
-        boil.volume = mill.volume = river.volume = music.volume = 0f;
+        boil.volume = mill.volume = river.volume = music.volume = rainMusic.volume = winterMusic.volume = 0f;
     }
 
     void Update()
@@ -76,7 +81,11 @@ public class GameSounds : MonoBehaviour
         if (!awake) return;
         bool inBed = !hands.enabled, talking = !inBed && story != null && story.IsTalking; // Everything else steps back then.
         Fade(river, inBed ? 0.9f : talking ? 0.2f : 0.45f, 0.3f);
-        Fade(music, inBed ? 0f : talking ? 0.09f : 0.26f, 0.15f);
+        bool snow = Shader.GetGlobalVector("_Weather").x > 0.5f, rain = !snow && Shader.GetGlobalVector("_Falling").x > 0.1f; // As in Weather.
+        float tune = inBed ? 0f : talking ? 0.05f : 0.15f;
+        Fade(music, snow || rain ? 0f : tune, 0.05f);
+        Fade(rainMusic, rain ? tune : 0f, 0.05f);
+        Fade(winterMusic, snow ? tune : 0f, 0.05f);
         Fade(boil, !pot.IsCooking ? 0f : talking ? 0.15f : 0.35f, 0.4f);
         if (!talking && (birdIn -= Time.deltaTime) <= 0f) CallBird();
 

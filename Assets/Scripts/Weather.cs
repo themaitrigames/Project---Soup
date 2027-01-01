@@ -28,6 +28,8 @@ public class Weather : MonoBehaviour
     [Header("Rainstorm")]
     [SerializeField] AudioSource rainSound;
     [SerializeField] AudioSource windSound, thunderSound;
+    [Tooltip("The other kinds of weather.")]
+    [SerializeField] AudioSource sunnySound, mildRainSound, winterSound, snowfallSound;
     [Tooltip("From close by to far away.")]
     [SerializeField] AudioClip[] thunder;
     [Tooltip("Shortest and longest time between two bolts, in seconds.")]
@@ -41,6 +43,29 @@ public class Weather : MonoBehaviour
     RenderTexture roofs;
     float strikeIn = 3f, sinceStrike = 10f, strikeDistance, thunderIn = -1f;
     Vector4 bolt; // Direction (x, z), brightness, which bolt.
+    bool summoned, settling; // Settling: the test weather comes back slowly after a summoned storm.
+    float loudness; // Of all weather sounds.
+    StoryVoice story; // Null when nobody can talk.
+
+    /// <summary>A rainstorm gathers within seconds, whatever the season. Without it the weather goes back to what it was.</summary>
+    public void Summon(bool storm)
+    {
+        summoned = storm;
+        settling = true;
+    }
+
+    /// <summary>Lightning in the sky behind a place, with its thunder at once.</summary>
+    public void Strike(Vector3 place)
+    {
+        Vector3 way = place - Camera.main.transform.position;
+        way.y = 0f;
+        way = way.normalized;
+        bolt = new Vector4(way.x, way.z, 0f, Random.Range(1, 500));
+        strikeIn = Random.Range(lightningEvery.x, lightningEvery.y);
+        strikeDistance = thunderIn = sinceStrike = 0f;
+    }
+
+    void Start() => story = FindAnyObjectByType<StoryVoice>();
 
     void OnEnable()
     {
@@ -64,6 +89,13 @@ public class Weather : MonoBehaviour
     void Update()
     {
         if (!roofs) MapRoofs(); // Not in OnEnable: the houses may still have to build themselves.
+        if (summoned)
+        {
+            bool winter = weather.x > 0.5f;
+            Head(new Vector4(weather.x, winter ? weather.y : 1f, 1f, 1f), winter ? new Vector4(0f, 1f, 0f) : new Vector4(1f, 0f, 0f), 3f);
+            Storm();
+            return;
+        }
         if (testWeather != Test.Automatic)
         {
             ShowTest();
@@ -89,7 +121,7 @@ public class Weather : MonoBehaviour
 
     void ShowTest()
     {
-        (weather, falling) = testWeather switch
+        (Vector4 sky, Vector4 drops) = testWeather switch
         {
             Test.MildRain => (new Vector4(0f, 1f, 0.6f, 0f), new Vector4(0.3f, 0f, 0f)),
             Test.MildRainWithRainbow => (new Vector4(0f, 1f, 0.25f, 0f), new Vector4(0.3f, 0f, 1f)),
@@ -99,6 +131,18 @@ public class Weather : MonoBehaviour
             Test.HeavySnowfall => (new Vector4(1f, 0f, 0.75f, 0.3f), new Vector4(0f, 1f, 0f)),
             _ => (Vector4.zero, Vector4.zero)
         };
+        Head(sky, drops, settling ? 8f : 0f);
+        settling &= weather != sky || falling != drops;
+    }
+
+    // Everything changes at the same speed. In 0 seconds it is there at once.
+    void Head(Vector4 sky, Vector4 drops, float seconds)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            weather[i] = seconds > 0f ? Step(weather[i], sky[i], seconds) : sky[i];
+            falling[i] = seconds > 0f ? Step(falling[i], drops[i], seconds) : drops[i];
+        }
         Apply();
     }
 
@@ -144,12 +188,20 @@ public class Weather : MonoBehaviour
         snowfall.enabled = falling.y > 0f;
     }
 
-    // Sound and lightning of a rainstorm. Snowstorms and mild rain stay below the limit.
+    // The sounds of the weather, and the lightning of a rainstorm. Snowstorms and mild rain stay below the limit for that.
     void Storm()
     {
         float storm = Mathf.InverseLerp(0.3f, 1f, weather.w);
-        rainSound.volume = storm * 0.55f;
-        windSound.volume = storm * 0.6f;
+        bool talking = story != null && story.IsTalking; // Then the words come first.
+        loudness = Mathf.MoveTowards(loudness, !GameSounds.IsAwake ? 0f : talking ? 0.3f : 1f, Time.deltaTime * 1.2f);
+        rainSound.volume = storm * 0.55f * loudness;
+        windSound.volume = storm * 0.6f * loudness;
+        thunderSound.volume = loudness;
+        float flakes = falling.y * weather.x;
+        sunnySound.volume = Mathf.Clamp01(1f - weather.z * 2f) * (1f - weather.x) * (1f - Mathf.Clamp01(falling.x * 4f)) * 0.35f * loudness;
+        mildRainSound.volume = Mathf.Clamp01(falling.x / 0.3f) * (1f - storm) * 0.5f * loudness;
+        winterSound.volume = weather.x * (1f - flakes) * 0.35f * loudness;
+        snowfallSound.volume = flakes * 0.4f * loudness;
 
         if (storm > 0.6f && (strikeIn -= Time.deltaTime) <= 0f)
         {
